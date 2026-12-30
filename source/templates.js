@@ -25,7 +25,7 @@ const HTML = {
       <p><em>The exhibition will be open to the public on 20–23 January 2027, from 10:00 AM to 4:00 PM daily.<br>Free guided tours will also be available throughout the exhibition period.</em></p></div>${CREDIT}</section>
     <section class="sec" id="photographs"><div class="headby"><h2>The photographs</h2>${CREDIT_ALL}</div><div class="cards" id="cards"></div>
       <div class="more"><p id="pcount"></p><button class="btn dark" id="pmore"></button></div></section>
-    <section class="sec"><div class="headside"><h2>My Hopes for Bhaktapur—<br>A City I Call Home</h2><p>Thirty paintings by school students, each sharing a hope for the future of Bhaktapur, its heritage and the life of its streets and squares.</p></div>
+    <section class="sec"><div class="headside start"><h2>My Hopes for Bhaktapur—<br>A City I Call Home</h2><p>Held on 29 December 2026 under the theme “My Hopes for Bhaktapur—A City I Call Home,” the painting competition brought together 30 students from 15 community schools across Bhaktapur. Through their artwork, students shared their ideas and hopes for the city’s future, focusing on heritage conservation, environmental protection and sustainable urban development.</p></div>
       <div class="cards" id="paint"></div><div class="more"><p id="acount"></p><button class="btn dark" id="amore"></button></div></section>`,
 
   project: () => `

@@ -1861,8 +1861,11 @@ main:focus-visible {
   align-items: center;
   gap: 1rem 3rem;
 }
+.headside.start {
+  align-items: flex-start;
+}
 .headside p {
-  flex: 0 0 24rem;
+  flex: 0 0 34rem;
   color: var(--body);
   text-align: left;
   text-wrap: pretty;
