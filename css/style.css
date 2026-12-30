@@ -151,11 +151,11 @@ main {
 }
 .mark i {
   height: 1rem;
-  border: 0.8px solid var(--ink);
+  border: 0.8px solid var(--red);
 }
 .mark i:nth-child(1),
 .mark i:nth-child(4) {
-  background: var(--ink);
+  background: var(--red);
 }
 .top nav {
   display: flex;
