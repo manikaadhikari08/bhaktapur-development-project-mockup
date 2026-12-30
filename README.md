@@ -1,40 +1,26 @@
-# Bhaktapur Development Project website
+# Bhaktapur Development Project website: HTML and CSS
 
-A static HTML/CSS site converted from the design. To view it, open `index.html` in a browser
-(it opens `Project.html`), or serve the folder with any static web server.
-It needs no build step.
+The prototype as a real website: the same markup, styles and behaviour, with a separate HTML file for each page. Open `index.html` in a browser, or upload the folder to any web host. Nothing to install. JavaScript is needed, as in the prototype.
 
-## Pages
-| File | Page |
-|---|---|
-| Project.html | Project (home/landing) |
-| Home-Path-2.html | Home, "people first" variant |
-| Exhibition.html | Exhibition |
-| Exhibition-Panel.html | Single exhibition panel (`#slug` picks the panel) |
-| Then-and-Now.html | Then & Now grid with filters |
-| Then-and-Now-Detail.html | Then & Now detail (`#slug` picks the photo) |
-| Photo-Archive.html | Gallery, with filters and a lightbox |
-| Timeline.html | Timeline |
-| Resources.html | Resources |
-| Partners.html | Partners |
-| Visit.html | Plan your visit, with an interactive walking-route map |
-| Contact.html | Contact form with validation |
-| Launch.html | Launch / countdown page |
+| Path | What it is |
+| --- | --- |
+| `index.html` | Project, the start page |
+| `exhibition.html`, `resources.html`, `gallery.html` | Exhibition, Publications, Gallery |
+| `visit.html`, `story.html` | Plan Your Visit: Explore Map and Story Map |
+| `photographs/`, `paintings/`, `gallery/` | One page for each image |
+| `css/style.css` | All styles, from the prototype |
+| `js/data.js` | All content: photographs, paintings, publications, phases, themes, places |
+| `js/pages.js` | What each page does |
+| `js/site.js` | Menu, messages, narration, tooltip, map sheet on phones |
+| `js/tour-map.js`, `js/icons.js`, `js/bricks.js` | Map drawings, icons, brick effect around the mouse |
+| `source/` | The page templates and the script that writes the HTML files |
 
-## Structure
-- `*.html`: each page's full markup, pre-rendered so it shows before (and without) JavaScript.
-- `css/<Page>.css`: the page's styles (fonts load from Google Fonts).
-- `assets/`: images.
-- `js/preact.min.js`: Preact 10 (MIT), an 11 KB UI library.
-- `js/dc-runtime.js`: a small template runtime that runs `{{ }}` holes, `<sc-if>` and `<sc-for>`.
-- `js/pages/<Page>.js`: each page's template (as JSON) and its behaviour (`Component` class:
-  state, event handlers, filters, form validation and so on). It takes over the pre-rendered markup on load.
+After changing `js/data.js` or `source/`, or adding pictures, run `node source/build.mjs` (Node.js 20 or newer, no packages). It rewrites the 98 HTML pages.
 
-To change copy or styling, edit the template in `js/pages/<Page>.js` and the CSS in `css/<Page>.css`.
-If JavaScript is on, the template is what's displayed; the HTML in the page file is the no-JS fallback.
+## Before launch
 
-## Notes
-- The contact form validates and shows a confirmation, but sends nothing: there is no backend.
-  To make it send, connect the `submit` handler in `js/pages/Contact.js` to your form service.
-- Scroll-linked effects (reveals, sticky header fade) use CSS scroll-driven animations.
-  Browsers without support (currently Firefox) show the content without the animation.
+1. **Add the missing pictures.** 112 photographs from the prototype are not in this package: most extra views, and every then-and-now pair except Bolachhen. Those views are left out until the files are added. `docs/missing-images.md` lists them.
+2. **Replace the sample paintings** in `js/data.js`. Every name except the first three is invented, every picture except the first is a generated stand-in, and the "Winner" labels are samples.
+3. **Add the PDFs.** The Download buttons show a message for now, and "10 MB" is a sample.
+4. **Add the recordings** in `NARRATION` in `js/site.js`. English uses the browser's own voice for now.
+5. **Write** the Privacy, Cookies and Terms pages, and the caption for "Restoration Works".

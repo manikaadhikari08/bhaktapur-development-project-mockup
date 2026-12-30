@@ -1,0 +1,4629 @@
+/* Tokens from the Figma file */
+:root {
+  --ink: #171717;
+  --body: #4d4d4d;
+  --red: #bc0020;
+  --line: #bababa;
+  --paper: #ebe7d8;
+  --panel: #171717;
+  --card: #ebe7d8b8;
+  --card-on: #f6f3e8;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --ui: "Satoshi", "DM Sans", system-ui, sans-serif;
+  --small: Inter, system-ui, sans-serif;
+  --helv: Helvetica, Arial, sans-serif;
+  --pad: 5rem;
+  color-scheme: light;
+  /* Text on dark panels, raised dark surfaces, picture placeholders and the ground of the maps */
+  --red-light: #ff5a70;
+  --on-dark: #ffffffd9;
+  --on-dark-2: #ffffffb3;
+  --line-dark: #ffffff2e;
+  --raised: #2b2b2b;
+  --tint: #e4dcc8;
+  --map: #ebe4d4;
+  /* One type scale for every page. t1 page titles, t2 section titles, t3 panel titles and years, t4 titles of cards and items, base reading text, sm details, xs credits.
+   The three smaller-screen steps are at the end of this file */
+  --t1: 2.25rem;
+  --t2: 2rem;
+  --t3: 1.5rem;
+  --t4: 1.125rem;
+  --fs-base: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+/* One base for every size: 16px up to a 1440px screen, then growing with the screen. Sizes below are in rem, so text, buttons, spacing and pictures grow together */
+html {
+  font-size: clamp(100%, calc(1rem + (100vw - 1440px) * 0.0088), 170%);
+  scroll-padding-top: 4.75rem;
+  scroll-padding-bottom: 6rem;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper) url(../img/paper.jpg);
+  color: var(--ink);
+  font: 500 var(--fs-base)/1.625rem var(--sans);
+  overflow-x: clip;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+main {
+  outline: 0;
+  min-height: 60vh;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 20;
+  background: #fff;
+  padding: 10px 16px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+[data-icon] {
+  display: inline-flex;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 0 var(--pad);
+  min-height: 3.6875rem;
+  background: var(--paper) url(../img/paper.jpg);
+  border-block: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.mark {
+  display: grid;
+  grid-template-columns: 1.9375rem 1.9375rem;
+  gap: 3px 4px;
+}
+.mark i {
+  height: 1rem;
+  border: 0.8px solid var(--ink);
+}
+.mark i:nth-child(1),
+.mark i:nth-child(4) {
+  background: var(--ink);
+}
+.top nav {
+  display: flex;
+}
+.top nav a {
+  display: flex;
+  align-items: center;
+  padding: 2px 1.375rem;
+  font: 700 var(--fs-base)/1.5rem var(--ui);
+  border-inline: 1px solid transparent;
+  transition: color 0.15s;
+}
+.top nav a:hover {
+  color: var(--red);
+}
+.top nav a[aria-current] {
+  color: var(--red);
+  background: var(--paper);
+  border-color: var(--line);
+}
+.burger {
+  display: none;
+  font: 700 var(--fs-base)/1.5rem var(--ui);
+  padding: 0 0.875rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--ink);
+  align-self: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--ink);
+  font: 500 var(--fs-base)/1.375rem var(--sans);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.btn.dark {
+  background: var(--ink);
+  color: #fff;
+}
+.btn.dark svg path,
+.btn:not(.p):hover svg path {
+  stroke: #fff;
+}
+.btn.dark:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.btn.dark:hover svg path {
+  stroke: var(--ink);
+}
+.btn:not(.dark):hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.step .btn:hover svg path {
+  stroke: none;
+  fill: #fff;
+}
+.btn[aria-expanded="true"] [data-icon] {
+  transform: rotate(180deg);
+}
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Exhibition */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  height: 46.25rem;
+  padding: 0 5.625rem;
+}
+.hero .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.hero picture {
+  display: block;
+  height: 100%;
+}
+.hero img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.split {
+  display: flex;
+  min-height: 47.5rem;
+  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(#0003, #0003),
+    url(../img/square.jpg) center/cover;
+}
+.split > div {
+  width: 42.5rem;
+  padding: 3.75rem var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  position: relative;
+  color: var(--body);
+}
+.split > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper) url(../img/paper.jpg);
+  opacity: 0.92;
+}
+.split > div > * {
+  position: relative;
+}
+.split h1,
+.split h2 {
+  color: var(--ink);
+}
+.split em {
+  color: var(--ink);
+  font-weight: 700;
+}
+.sec {
+  border-top: 1px solid var(--line);
+  padding: 6.25rem 5.625rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.75rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  padding: 0.75rem;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+a.card:hover {
+  background: var(--card-on);
+  box-shadow: 0 16px 30px #0000001f;
+}
+.mount {
+  position: relative;
+  aspect-ratio: 8/5;
+  background: var(--tint);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.mount img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+a.card:hover .mount img {
+  transform: scale(1.04);
+}
+.name {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-bottom: 0.625rem;
+}
+.num {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: #ebe7d8e0;
+  color: var(--body);
+  font: 500 var(--fs-sm)/1.25rem var(--small);
+  padding: 3px 0.5rem;
+  pointer-events: none;
+}
+.badge {
+  flex: none;
+  margin-left: auto;
+  font: 700 var(--fs-sm)/1.875rem var(--ui);
+  color: var(--red);
+}
+.card p {
+  font: 400 var(--fs-base)/1.5rem var(--small);
+  color: var(--body);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.card .go {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--body);
+  font: 700 var(--fs-base)/1.5rem var(--ui);
+}
+a.card .go {
+  color: var(--red);
+}
+.card .go svg path {
+  stroke: currentColor;
+}
+.card .go [data-icon] {
+  transition: transform 0.2s;
+}
+a.card:hover .go [data-icon] {
+  transform: translate(3px, -3px);
+}
+.more {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 3.75rem;
+  margin-inline: -5.625rem;
+  padding: 1rem 5.625rem;
+  background: var(--paper) url(../img/paper.jpg);
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.more .btn {
+  flex: none;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+}
+
+/* Project */
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6.25rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+}
+/* A hint of the Peacock Window behind the three columns: raise or lower opacity to taste */
+.tri {
+  position: relative;
+}
+.tri::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../img/peacock-window.jpg) center/auto 112% no-repeat;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.tri > div {
+  position: relative;
+}
+.tri > div {
+  padding: 0 var(--pad);
+}
+.tri > div:nth-child(2) {
+  border-inline: 1px solid var(--line);
+}
+/* Gaps beside the dividers: change --gap to taste, the outer edges stay on the page margin and the middle text is wider (.38 of the text width) */
+@media (min-width: 861px) {
+  .tri {
+    --gap: 3.25rem;
+    grid-template-columns: 1fr calc((100% - 2 * var(--pad) - 4 * var(--gap)) * 0.38 + 2 * var(--gap)) 1fr;
+  }
+  .tri > div:nth-child(n) {
+    padding-inline: var(--gap);
+  }
+  .tri > div:first-child {
+    padding-left: var(--pad);
+  }
+  .tri > div:last-child {
+    padding-right: var(--pad);
+  }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .tri {
+    --gap: 1.75rem;
+  }
+}
+
+/* Left-aligned text with near-even line ends, at any width: no stretched word gaps, no words split by a hyphen */
+.tri p,
+.story p {
+  hyphens: manual;
+  text-wrap: pretty;
+}
+.tri p {
+  text-wrap: balance;
+}
+/* The middle column's text is left-aligned, and sits as one block midway between the dividers: app.js sets --mid to half the space its lines leave free. Stacked on phones it lines up left with the others */
+@media (min-width: 861px) {
+  .tri > div:nth-child(2) > * {
+    position: relative;
+    left: var(--mid, 0);
+  }
+}
+.tri h2 {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+.story {
+  padding: 2.5rem var(--pad);
+}
+.story > h2 {
+  margin-bottom: 2.5rem;
+}
+.story .in {
+  display: grid;
+  grid-template-columns: 42.75rem 1fr;
+  gap: 2.5rem;
+}
+.story img {
+  width: 100%;
+  height: 100%;
+  min-height: 23.75rem;
+  object-fit: cover;
+}
+.story h3 {
+  margin-bottom: 1.25rem;
+}
+.story p {
+  font: 500 var(--fs-base)/1.625rem var(--ui);
+  color: var(--body);
+}
+.story p + p {
+  margin-top: 1.25rem;
+}
+.areas {
+  display: grid;
+  grid-template-columns: max-content 1fr 1fr;
+  padding: 2rem 0 7.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.areas > * {
+  padding: 0 var(--pad);
+}
+.areas h2 {
+  white-space: nowrap;
+}
+.areas ul {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+.areas ul:nth-child(2) {
+  border-inline: 1px solid var(--line);
+}
+.areas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.areas li [data-icon] {
+  margin-top: 2px;
+}
+.time {
+  color: var(--ink);
+  scroll-margin-top: 3.75rem;
+}
+.phase {
+  display: grid;
+  grid-template: "pic events" minmax(47.5rem, auto) / minmax(0, 5fr) minmax(0, 7fr);
+}
+.phases {
+  position: sticky;
+  top: 3.6875rem;
+  z-index: 5;
+  background: var(--paper) url(../img/paper.jpg);
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  border-bottom: 1px solid var(--line);
+}
+.phases {
+  padding-left: var(--pad);
+}
+.phases button {
+  padding: 0.75rem 1.25rem 0.875rem;
+  font: 700 var(--fs-base)/1.5rem var(--serif);
+  color: var(--body);
+  white-space: nowrap;
+  text-align: left;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.phases button + button {
+  border-left: 1px solid var(--line);
+}
+.phases small {
+  display: block;
+  margin-top: 0;
+  font: 400 var(--fs-sm)/1.25rem var(--small);
+}
+.phases button:hover {
+  color: var(--ink);
+}
+.phases [aria-selected="true"] {
+  color: var(--ink);
+  background: var(--card-on);
+}
+.phases button:focus-visible {
+  outline-offset: -6px;
+}
+#events {
+  grid-area: events;
+  display: grid;
+  align-items: center;
+  padding: 4rem 4rem 4rem var(--pad);
+}
+.events {
+  animation: in 0.35s;
+}
+.events > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0 2rem;
+  align-items: baseline;
+}
+.events > div + div {
+  border-top: 1px solid var(--line);
+  margin-top: 1.375rem;
+  padding-top: 1.375rem;
+}
+.events h3 {
+  font-family: var(--ui);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.events .year {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.events p {
+  font: 400 var(--fs-base)/1.5rem var(--small);
+  color: var(--body);
+}
+.time .pic {
+  grid-area: pic;
+  position: relative;
+  overflow: hidden;
+}
+.time .pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: in 0.5s;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Photograph detail */
+.bar {
+  position: sticky;
+  top: 3.6875rem;
+  z-index: 9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--pad);
+  background: var(--paper) url(../img/paper.jpg);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-base);
+  color: var(--body);
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0.5625rem;
+  font: 700 var(--fs-base)/1.375rem var(--ui);
+}
+.crumbs a:hover,
+.crumbs [aria-current] {
+  color: var(--red);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+}
+.step .btn {
+  border-color: var(--ink);
+}
+.view {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr) 18.75rem;
+  gap: 1.25rem;
+  padding: 1.25rem var(--pad) 5rem;
+}
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.thumbs button {
+  height: 5.75rem;
+  border: 4px solid #fff;
+  overflow: hidden;
+}
+.thumbs button[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame {
+  background: var(--paper);
+  padding: 0.375rem;
+  height: 38.9375rem;
+  box-shadow: 0 21px 40px #0000005c;
+}
+.frame > div {
+  position: relative;
+  height: 100%;
+  background: var(--card-on);
+  overflow: hidden;
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.frame .cmp img {
+  object-fit: cover;
+}
+.frame .paper {
+  background: #fff;
+}
+#stage.cmp {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.pair {
+  position: relative;
+  overflow: hidden;
+  width: min(100cqw, 100cqh * (var(--r)));
+  aspect-ratio: var(--r);
+}
+.thumbs {
+  max-height: 38.9375rem;
+}
+.thumbs button {
+  flex: 0 1 5.75rem;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+}
+.thumbs .tn {
+  position: relative;
+}
+.thumbs .tn .then {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+.cmp .then {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.cmp .bar2 {
+  position: absolute;
+  inset-block: 0;
+  left: var(--x);
+  width: 2px;
+  margin-left: -1px;
+  background: #f4ede1;
+  pointer-events: none;
+}
+.cmp .knob {
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  translate: -50% -50%;
+  width: 3.3125rem;
+  height: 3.3125rem;
+  border: 1px solid #f4ede1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0003;
+  pointer-events: none;
+}
+.cmp input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cmp input:focus-visible ~ .knob {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.tag {
+  position: absolute;
+  top: 1rem;
+  background: var(--ink);
+  color: var(--line);
+  font: 500 var(--fs-sm)/1.3125rem var(--small);
+  padding: 0.3125rem 0.6562rem;
+  pointer-events: none;
+}
+.tag.a {
+  left: 1.25rem;
+}
+.tag.b {
+  right: 1.25rem;
+}
+.info {
+  background: var(--panel);
+  color: #fff;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  font-family: var(--helv);
+}
+.info h1 {
+  font-family: var(--helv);
+  font-weight: 400;
+  letter-spacing: -0.4px;
+}
+.info p {
+  font-size: var(--fs-base);
+  line-height: 1.5rem;
+  font-weight: 400;
+  color: var(--on-dark);
+}
+.info dl {
+  margin: 0;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 0.875rem;
+  display: flex;
+  gap: 0.75rem;
+  font: 400 var(--fs-sm)/1.25rem var(--helv);
+}
+.info dt {
+  color: var(--on-dark-2);
+}
+.info dd {
+  margin: 0;
+}
+.info .acts {
+  margin-top: auto;
+  display: grid;
+  gap: 0.625rem;
+}
+.info .btn {
+  justify-content: center;
+  min-height: 2.75rem;
+  border-color: #ffffff80;
+  font: 400 var(--fs-sm)/1.25rem var(--ui);
+}
+.info .btn.p {
+  background: var(--paper);
+  color: var(--ink);
+}
+.info .acts .btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.info .acts .btn:hover svg path {
+  stroke: var(--ink);
+}
+
+/* Alt text shown in place of a picture that is still loading */
+.wait {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: hidden;
+  background: var(--tint);
+  color: var(--body);
+  font: 400 var(--fs-base)/1.5rem var(--small);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  animation: in 0.3s 0.35s backwards;
+}
+.wait[hidden] {
+  display: none;
+}
+
+/* Resources, gallery */
+.page {
+  padding: 3.125rem var(--pad) 5rem;
+}
+.pubhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  padding: 0 1.25rem;
+  width: 17rem;
+}
+.search:focus-within {
+  border-color: var(--ink);
+}
+.search input {
+  border: 0;
+  background: none;
+  outline: 0;
+  width: 100%;
+  height: 2.875rem;
+  font: 700 var(--fs-base)/1.5rem var(--ui);
+  color: var(--ink);
+}
+.search input::placeholder {
+  color: var(--body);
+  opacity: 1;
+}
+.pubs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.pub {
+  background: var(--card);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: background 0.2s;
+}
+.pub:hover {
+  background: var(--card-on);
+}
+.pub .cover {
+  height: 18.75rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 2rem;
+}
+.pub .cover img {
+  max-height: 16.375rem;
+  max-width: 15.375rem;
+  width: auto;
+  height: auto;
+  box-shadow: 0 16px 30px #0000005c;
+}
+.pub h2 {
+  margin-bottom: 0.5rem;
+}
+.pub p {
+  font: 400 var(--fs-base)/1.5rem var(--small);
+  color: var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pub .meta {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--red);
+  font: 700 var(--fs-sm)/1.25rem var(--ui);
+}
+.pub .meta [data-icon] {
+  margin-left: -0.5rem;
+}
+.none {
+  grid-column: 1/-1;
+  padding: 3.75rem 0;
+  text-align: center;
+  color: var(--body);
+}
+.wall {
+  columns: 3;
+  column-gap: 1.25rem;
+}
+.shot {
+  display: block;
+  break-inside: avoid;
+  background: var(--card);
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.shot:hover {
+  background: var(--card-on);
+  box-shadow: 0 16px 30px #0000001f;
+}
+.shot img {
+  width: 100%;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+.shot h2 {
+  margin-bottom: 0.5rem;
+}
+.shot p {
+  font: 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Visit */
+.visit .lead {
+  color: var(--body);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 2.5rem;
+  margin: 4px 0 1.75rem;
+}
+.note {
+  border-left: 0;
+  background: var(--card-on);
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+  margin-bottom: 1.25rem;
+}
+.credit {
+  font: 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+  margin-top: 0.875rem;
+}
+
+/* Footer */
+footer {
+  background: var(--paper);
+  padding: 6.25rem var(--pad) 0;
+  font-family: var(--ui);
+}
+.foot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--line);
+}
+.foot-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 3.75rem;
+  padding: 0.625rem;
+  font: 500 var(--fs-base)/1.5rem var(--ui);
+  letter-spacing: 1px;
+}
+.foot-top nav a:hover,
+footer .u:hover {
+  color: var(--red);
+}
+.foot-mid {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.75rem 0.625rem 0.625rem;
+  font: 500 var(--fs-base)/1.625rem var(--ui);
+  color: var(--body);
+}
+.foot-mid ul {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.foot-mid li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.legal {
+  gap: 0.625rem !important;
+  justify-items: end;
+}
+.u {
+  border-bottom: 1px solid var(--line);
+}
+.roofs {
+  width: 100%;
+  height: auto;
+  min-width: 47.5rem;
+}
+footer {
+  overflow: hidden;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  translate: -50% 1.25rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+#toast.on {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --pad: 2.5rem;
+  }
+  .hero,
+  .sec {
+    padding-inline: 2.5rem;
+  }
+  .story .in {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tri > div,
+  .areas > * {
+    padding-inline: 2rem;
+  }
+  #events {
+    padding: 3rem var(--pad);
+  }
+  .phases button {
+    padding-inline: 1.125rem;
+  }
+  .events > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+  .areas {
+    grid-template-columns: max-content 1fr 1fr;
+  }
+  .view {
+    grid-template-columns: 6.25rem minmax(0, 1fr) 16.875rem;
+  }
+  .view .frame {
+    height: 33.75rem;
+  }
+  .thumbs button {
+    height: 4.375rem;
+  }
+  .info {
+    padding: 1.625rem;
+  }
+  .foot-top nav {
+    gap: 0.75rem 2rem;
+  }
+  .pub {
+    padding: 1.75rem;
+  }
+  .pub .cover img {
+    max-width: 100%;
+  }
+  .split > div {
+    width: 56%;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --pad: 1.25rem;
+  } /* One base for every size: 16px up to a 1440px screen, then growing with the screen. Sizes below are in rem, so text, buttons, spacing and pictures grow together */
+  html {
+    font-size: clamp(100%, calc(1rem + (100vw - 1440px) * 0.0088), 170%);
+    scroll-padding-top: 4.375rem;
+  }
+  .burger {
+    display: block;
+  }
+  .top nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .top nav.on {
+    display: flex;
+  }
+  .top nav a {
+    padding: 0.875rem 1.25rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 3rem 1.25rem 0;
+    gap: 0;
+  }
+  .hero .row {
+    gap: 0.75rem;
+  }
+  .hero img {
+    height: auto;
+    margin-top: -0.5rem;
+  }
+  .split {
+    flex-direction: column;
+    min-height: 0;
+    background: none;
+  }
+  .split::after {
+    content: "";
+    height: 18.75rem;
+    order: -1;
+    background: url(../img/square.jpg) 70% 60% / cover;
+  }
+  .split > div {
+    width: 100%;
+    padding: 2.75rem 1.25rem;
+  }
+  .sec {
+    padding: 3.75rem 1.25rem 1rem;
+    gap: 2.25rem;
+  }
+  .cards,
+  .pubs,
+  .story .in,
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cards {
+    gap: 1.25rem;
+  }
+  .tri,
+  .areas {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2.75rem 0;
+  }
+  .tri,
+  .areas {
+    padding-block: 4rem;
+  }
+  .areas {
+    padding-top: 1.5rem;
+  }
+  .tri > div,
+  .areas > * {
+    padding-inline: 1.25rem;
+    border: 0 !important;
+  }
+  .areas {
+    gap: 1.75rem;
+  }
+  .areas ul {
+    gap: 1.25rem;
+  }
+  .areas ul + ul {
+    margin-top: -0.5rem;
+  }
+  .story img {
+    min-height: 0;
+    height: 16.25rem;
+  }
+  .phase {
+    grid-template: "pic" 17.5rem "events" auto/minmax(0, 1fr);
+  }
+  .phases {
+    display: flex;
+    overflow-x: auto;
+  }
+  .phases button {
+    flex: none;
+    padding: 0.625rem 1.25rem 0.75rem;
+  }
+  #events {
+    padding: 2.25rem 1.25rem 3rem;
+  }
+  .events > div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+  }
+  .bar {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .step {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .view {
+    padding-bottom: 3.125rem;
+  }
+  .thumbs {
+    flex-direction: row;
+    order: 1;
+  }
+  .thumbs button {
+    width: 5.75rem;
+  }
+  .view .frame {
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  .info {
+    order: 2;
+  }
+  .wall {
+    columns: 2;
+    column-gap: 0.5rem;
+  }
+  .shot {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .shot img {
+    margin-bottom: 0.75rem;
+  }
+  .search {
+    width: 100%;
+  }
+  footer {
+    padding-top: 3.125rem;
+  }
+  .foot-mid {
+    flex-direction: column;
+  }
+  .legal {
+    justify-items: start;
+  }
+  .foot-top nav {
+    padding-inline: 0;
+  }
+}
+/* Stacked above its lists, the nine areas heading runs on one line, and shrinks slightly on narrow phones to fit */
+@media (max-width: 860px) {
+  .areas h2 br {
+    display: none;
+  }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .wall {
+    column-gap: 0.75rem;
+  }
+  .shot {
+    margin-bottom: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .wall {
+    columns: 1;
+  }
+}
+@media (max-width: 1240px) {
+  .more {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+  }
+}
+@media (max-width: 860px) {
+  .more {
+    gap: 0.875rem;
+    padding-block: 0.75rem;
+    font-size: var(--fs-base);
+    line-height: 1.375rem;
+  }
+  .more .btn {
+    padding-inline: 0.875rem;
+    font-size: var(--fs-base);
+  }
+}
+main:has(#paint) + footer {
+  padding-top: 2.5rem;
+}
+/* Phones see part of the skyline: keep the palace in view */
+@media (max-width: 800px) {
+  .roofs {
+    max-width: none;
+    margin-left: calc((100% - 47.5rem) * 0.62);
+  }
+}
+#next [data-icon] {
+  transform: scaleX(-1);
+}
+@media (min-width: 861px) {
+  #intro {
+    min-height: 52.625rem;
+    border-top: 0;
+  }
+  .story .in > div {
+    align-self: end;
+    margin-bottom: -0.4375rem;
+  }
+} /* last line of the story sits on the image's bottom edge */
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Photograph cards have a title and no text */
+
+@media (min-width: 620px) {
+  #cards .name {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Full text of a cut-off line, shown on hover or keyboard focus */
+#tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: min(23.75rem, calc(100vw - 2rem));
+  background: var(--ink);
+  color: #fff;
+  padding: 0.625rem 0.875rem;
+  font: 400 var(--fs-sm)/1.375rem var(--small);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+#tip.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Gallery images have one view, so no thumbnail column */
+.view.solo {
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+}
+.view.solo .info p {
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+}
+@media (max-width: 1240px) {
+  .view.solo {
+    grid-template-columns: minmax(0, 1fr) 16.875rem;
+  }
+}
+@media (max-width: 860px) {
+  .view.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Audio narration buttons in About the exhibition */
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.listen .btn {
+  color: var(--ink);
+  min-height: 2.75rem;
+}
+.listen .btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.listen .btn[aria-pressed="true"] svg path {
+  stroke: #fff;
+}
+
+/* Credit below photographs: small italic line */
+.by {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--body);
+  font: italic 400 var(--fs-xs)/1rem var(--small);
+}
+.shot p {
+  font: italic 400 var(--fs-xs)/1rem var(--small);
+}
+.card .by {
+  margin: -0.875rem 0 0.875rem;
+}
+
+.story figure {
+  position: relative;
+}
+.story .by {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+
+.time .pic .by {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+}
+.split > .by {
+  flex: 1 1 0;
+  align-self: flex-end;
+  margin: 0;
+  position: relative;
+}
+@media (min-width: 861px) {
+  .split:not(#intro) > .by {
+    order: -1;
+  }
+}
+/* Credits sit inside the large photographs. The soft shade shows on bright images and all but disappears on dark ones */
+.split > .by,
+.story .by,
+.time .pic .by {
+  padding: 1.375rem 0.75rem 0.5rem;
+  color: #ffffffe6;
+  text-shadow: 0 0 3px #0009;
+  background: linear-gradient(transparent, #0006 45%, #0009);
+}
+@media (max-width: 860px) {
+  .split::after {
+    order: -2;
+  }
+  .split > .by {
+    order: -1;
+    flex: none;
+    align-self: stretch;
+    margin-top: -2.875rem;
+    padding-inline: 1.25rem;
+  }
+  .time .pic .by {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Brick wall around the cursor, drawn by bricks.js */
+#bricks {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 440px;
+  height: 280px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+main:focus-visible {
+  outline: 0;
+}
+
+/* Timeline on wide screens: phases sit at the top left, beside the image. They share the events' grid area so they can stay stuck for the whole section */
+@media (min-width: 861px) {
+  .time {
+    display: grid;
+    grid-template: "side pic" minmax(47.5rem, auto) / minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .phase {
+    display: contents;
+  }
+  .phases {
+    grid-area: side;
+    align-self: start;
+  }
+  #events {
+    grid-area: side;
+    padding-top: 8.625rem;
+  }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .phases button {
+    padding-inline: 0.5rem;
+    font-size: var(--fs-base);
+    line-height: 1.5rem;
+  }
+}
+
+/* The Project hero image and the About the exhibition image start at the Project menu item, like the timeline image */
+@media (min-width: 1161px) {
+  .split > div {
+    width: calc(100% - var(--nav-w, 37rem) - var(--pad));
+  }
+}
+@media (min-width: 1161px) and (max-width: 1440px) {
+  .split > div {
+    padding-right: 2.5rem;
+  }
+  .split:not(#intro) p {
+    font-size: var(--fs-base);
+    line-height: 1.5rem;
+  }
+}
+/* About the exhibition: text on the right, photograph on the left. They still meet at the Project menu item */
+@media (min-width: 861px) {
+  .split:not(#intro) > div {
+    margin-left: auto;
+  }
+}
+@media (min-width: 1161px) {
+  .split:not(#intro) > div {
+    width: calc(var(--nav-w, 37rem) + var(--pad));
+    padding-left: 2.5rem;
+    padding-right: var(--pad);
+  }
+}
+
+/* About the exhibition uses the Durbar Square photograph, fitted to its own half. The Project intro keeps square.jpg */
+.split:not(#intro)::after {
+  background: url(../img/book/durbar-square-1.jpg) center/cover;
+}
+@media (min-width: 861px) {
+  .split:not(#intro) {
+    position: relative;
+    background: none;
+  }
+  .split:not(#intro)::after {
+    content: "";
+    position: absolute;
+    inset: 0 56% 0 0;
+  }
+  .split:not(#intro) > .by {
+    z-index: 1;
+  }
+}
+@media (min-width: 1161px) {
+  .split:not(#intro)::after {
+    right: calc(var(--nav-w, 37rem) + var(--pad));
+  }
+}
+
+/* Project hero: the photograph fills the whole section. A soft shade behind the text keeps it readable and clears towards the right */
+@media (min-width: 861px) {
+  #intro > div {
+    color: #ffffffeb;
+  }
+  #intro h1 {
+    color: #fff;
+  }
+  #intro > div > * {
+    max-width: 36.5625rem;
+  }
+  #intro {
+    position: relative;
+  }
+  #intro > .by {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-inline: var(--pad);
+  }
+  #intro > div {
+    position: static;
+  }
+  #intro > div::before {
+    right: 0;
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      #000000b8 0%,
+      #000000b0 15%,
+      #000000a1 28%,
+      #0000008a 40%,
+      #0000006b 52%,
+      #0000004a 63%,
+      #0000002b 74%,
+      #00000014 85%,
+      #00000006 94%,
+      transparent 100%
+    );
+  }
+}
+
+/* Timeline height: fills the screen below the 59px menu, within limits, and grows if the text needs more */
+.events > div + div {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+}
+.events h3 {
+  margin-bottom: 4px;
+}
+@media (min-width: 861px) {
+  .time {
+    grid-template-rows: minmax(clamp(37.5rem, calc(100svh - 3.6875rem), 53.75rem), auto);
+  }
+  #events {
+    padding-top: 6.3125rem;
+    padding-bottom: 2rem;
+  }
+}
+@media (max-width: 860px) {
+  .phase {
+    grid-template-rows: clamp(13.75rem, 50vw, 22.5rem) auto;
+  }
+  #events {
+    padding-block: 1.75rem 2.25rem;
+  }
+  .events > div + div {
+    margin-top: 1.125rem;
+    padding-top: 1.125rem;
+  }
+}
+
+/* Content below the phases can be swiped sideways to change phase (app.js) */
+@media (max-width: 860px) {
+  .time {
+    overflow-x: clip;
+  }
+  .phase {
+    touch-action: pan-y pinch-zoom;
+  }
+  .phase.drag {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grabbing;
+  }
+}
+
+/* Year column fits the longest date range on one line, shared by all entries in a phase */
+.events {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+.events > div {
+  grid-column: 1/-1;
+}
+.events .year {
+  white-space: nowrap;
+}
+#events .events > div {
+  grid-template-columns: subgrid;
+  column-gap: 1.5rem;
+}
+/* Phones: the date sits above its title and description, which take the full width */
+@media (max-width: 619px) {
+  #events .events > div {
+    display: block;
+  }
+  #events .year {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* The timeline image starts at the left edge of the Project menu item. app.js keeps --nav-w equal to the menu's width */
+@media (min-width: 1161px) {
+  .time {
+    grid-template-columns: minmax(0, 1fr) calc(var(--nav-w, 37rem) + var(--pad));
+  }
+}
+@media (min-width: 1161px) and (max-width: 1440px) {
+  #events {
+    padding-right: 2.5rem;
+  }
+  .events > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+}
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .phases button {
+    padding-inline: 0.5rem;
+    font-size: var(--fs-base);
+    line-height: 1.5rem;
+  }
+}
+
+/* About the Project intro, and the nine themes (the photograph cards turned sideways) */
+.story > h2:has(+ .lead) {
+  margin-bottom: 1rem;
+}
+.story .lead {
+  font: 500 var(--fs-base)/1.625rem var(--sans);
+  margin-bottom: 2.5rem;
+}
+.themes {
+  padding: 3.75rem var(--pad);
+  border-top: 1px solid var(--line);
+}
+.themes h2 {
+  margin-bottom: 2.5rem;
+}
+.themes .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.themes .card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 1.5rem;
+  padding: 1.5rem;
+}
+.themes .name {
+  grid-area: 1/2;
+}
+.themes .card p {
+  grid-area: 2/2/4;
+}
+.themes .card .by {
+  grid-area: 3/1;
+  margin: 0.375rem 0 0;
+}
+.themes .card p {
+  display: block;
+  overflow: visible;
+  margin-bottom: 0;
+}
+.themes .mount {
+  grid-area: 1/1/3;
+  aspect-ratio: auto;
+  min-height: 15rem;
+  margin-bottom: 0;
+  position: relative;
+}
+.themes .mount img {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 1100px) {
+  .themes .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .themes {
+    padding-block: 2.75rem;
+  }
+  .themes h2 {
+    margin-bottom: 1.75rem;
+  }
+  .themes .card {
+    padding: 1rem;
+  }
+}
+@media (max-width: 560px) {
+  .themes .card {
+    display: flex;
+  }
+  .themes .mount {
+    aspect-ratio: 8/5;
+    min-height: 0;
+    margin-bottom: 1.25rem;
+  }
+  .themes .card .by {
+    margin: -0.875rem 0 0.875rem;
+  }
+}
+@media (max-width: 860px) {
+  .tri::before {
+    background-size: 170% auto;
+  }
+}
+
+/* Section title with a short description at the right edge, its text left-aligned. Stacked on small screens */
+.headside {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 3rem;
+}
+.headside p {
+  flex: 0 0 24rem;
+  color: var(--body);
+  text-align: left;
+  text-wrap: pretty;
+}
+/* The title keeps its two lines at every width, so it shrinks slightly where space is tight */
+
+@media (max-width: 1100px) {
+  .headside p {
+    flex-basis: 20rem;
+  }
+}
+@media (max-width: 860px) {
+  .headside {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .headside p {
+    flex: none;
+  }
+}
+
+.by.all {
+  font: italic 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.by.all a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.by.all a:hover {
+  color: var(--red);
+}
+.gal .by.all {
+  margin-bottom: 1.5rem;
+}
+.gal .pubhead {
+  margin-bottom: 0.5rem;
+}
+.gal .shot h2 {
+  margin-bottom: 0;
+}
+.headby {
+  display: grid;
+  gap: 4px;
+}
+
+/* Project hero fills the screen below the menu */
+@media (min-width: 861px) {
+  #main-content #intro {
+    min-height: max(33.75rem, calc(100vh - var(--top-h, 3.8125rem)));
+    min-height: max(33.75rem, calc(100svh - var(--top-h, 3.8125rem)));
+  }
+}
+
+/* Project hero uses the same photograph, colour graded: deep warm shadows, amber light, muted sky */
+#intro {
+  background-image: linear-gradient(#ffffff4d, #ffffff4d), url(../img/square-graded.jpg);
+  background-blend-mode: soft-light, normal;
+}
+@media (max-width: 860px) {
+  #intro {
+    background-image: none;
+  }
+  #intro::after {
+    background-image: url(../img/square-graded.jpg);
+    filter: brightness(1.1);
+  }
+}
+
+/* Guided tour: the street map with a small drawing at each stop. Line art until a stop is chosen or pointed at, then it takes its colours */
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 1.75rem;
+}
+.tourmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+:is(#tour, .tourart) path,
+:is(#tour, .tourart) rect {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+:is(#tour, .tourart) .way path {
+  stroke: #171717a0;
+  stroke-width: 3;
+  stroke-dasharray: 0.1 7;
+}
+:is(#tour, .tourart) .walk path {
+  stroke: var(--red);
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s ease;
+}
+:is(#tour, .tourart) .walk .on {
+  stroke-dashoffset: 0;
+}
+:is(#tour, .tourart) .stop {
+  cursor: pointer;
+  outline: 0;
+}
+:is(#tour, .tourart) .hit {
+  fill: #0000;
+  stroke: none;
+}
+:is(#tour, .tourart) .lm path {
+  stroke: #171717;
+  stroke-width: 2;
+  fill: #fbf8ee;
+  transition: fill 0.3s;
+}
+:is(#tour, .tourart) .lm .t,
+:is(#tour, .tourart) .lm .br {
+  fill: none;
+  stroke-width: 1.1;
+}
+:is(#tour, .tourart) .lm .br {
+  stroke: #17171740;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.rf) {
+  fill: #a5523c;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.wl) {
+  fill: #d9a184;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.wd) {
+  fill: #6b4430;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.wd0) {
+  fill: #3d2a20;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.fr) {
+  fill: #c22b33;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.gd) {
+  fill: #dba63c;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.pt) {
+  fill: #c0704c;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.st) {
+  fill: #b9b1a0;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.wt) {
+  fill: #a9c9cd;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.fan) {
+  fill: #8c5b3f;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.pn) {
+  fill: #4a2f22;
+}
+:is(#tour, .tourart) .stop:is(:hover, :focus-visible, [aria-pressed="true"], .on) :is(.bd) {
+  fill: #e6c27a;
+}
+:is(#tour, .tourart) circle {
+  fill: #171717;
+  stroke: #fbf8ee;
+  stroke-width: 2.5;
+  transition: fill 0.2s;
+}
+:is(#tour, .tourart) .stop:is(:hover, [aria-pressed="true"], .on) circle {
+  fill: var(--red);
+}
+:is(#tour, .tourart) .sub circle {
+  fill: #fbf8ee;
+  stroke: #171717;
+  stroke-width: 1.3;
+}
+:is(#tour, .tourart) .stop.sub:is(:hover, :focus-visible, [aria-pressed="true"]) circle {
+  stroke: var(--red);
+}
+:is(#tour, .tourart) .stop:focus-visible circle {
+  stroke: #171717;
+  fill: var(--red);
+}
+:is(#tour, .tourart) text {
+  font: 600 15px var(--sans);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #f1ecdd;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+:is(#tour, .tourart) .no {
+  fill: #fff;
+  stroke: none;
+  font-size: 13px;
+  text-anchor: middle;
+}
+:is(#tour, .tourart) .sub .no {
+  fill: #171717;
+  font-size: 11px;
+}
+:is(#tour, .tourart) .sub:is(:hover, :focus-visible, [aria-pressed="true"]) .no {
+  fill: #fff;
+}
+:is(#tour, .tourart) .sm {
+  font-size: 13px;
+  font-weight: 500;
+}
+:is(#tour, .tourart) .sb {
+  font: 400 13px var(--small);
+  fill: var(--body);
+}
+:is(#tour, .tourart) .zoom .land {
+  fill: #ebe4d2;
+}
+:is(#tour, .tourart) .road path {
+  stroke: #fbf8ee;
+}
+:is(#tour, .tourart) .zoom .pond {
+  fill: #c0d3dc;
+  stroke: #93adb9;
+}
+:is(#tour, .tourart) .zoom .box {
+  stroke: #171717;
+  stroke-width: 1.3;
+}
+:is(#tour, .tourart) .zoom .lead {
+  stroke: #171717;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+:is(#tour, .tourart) .north path {
+  stroke: #171717;
+  stroke-width: 1.5;
+}
+:is(#tour, .tourart) .north path:first-child {
+  fill: #171717;
+}
+:is(#tour, .tourart) .north text {
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.25rem;
+}
+.turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font: 500 var(--fs-sm)/1.25rem var(--sans);
+}
+.turn span {
+  white-space: nowrap;
+}
+.turn .btn {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--fs-sm);
+}
+.turn .btn:last-child [data-icon] {
+  rotate: 180deg;
+}
+
+.places h2 {
+  margin-bottom: 0.75rem;
+}
+.places ol {
+  columns: 2;
+  column-gap: 2rem;
+}
+.places li {
+  break-inside: avoid;
+  border-top: 1px solid var(--line);
+  padding: 0.375rem 0;
+}
+.places button {
+  display: grid;
+  grid-template-columns: 1.875rem 1fr;
+  width: 100%;
+  text-align: left;
+  padding: 0.3125rem 0.375rem;
+  font: 600 var(--fs-base)/1.375rem var(--sans);
+}
+.places button.sub {
+  font-weight: 400;
+  color: var(--body);
+}
+.places button span {
+  font-weight: 700;
+  color: var(--ink);
+}
+.places button:hover,
+.places button[aria-pressed="true"] {
+  background: var(--card-on);
+}
+.places button[aria-pressed="true"],
+.places button[aria-pressed="true"] span {
+  color: var(--red);
+}
+@media (max-width: 1160px) {
+  .tour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .places ol {
+    columns: 1;
+  }
+  .places button {
+    padding-block: 0.625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#tour, .tourart) * {
+    transition: none !important;
+  }
+}
+
+.tourhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 1.5rem;
+}
+.switch {
+  display: flex;
+  border: 1px solid var(--ink);
+}
+.switch a {
+  padding: 0.5rem 1.125rem;
+  font: 600 var(--fs-base)/1.375rem var(--sans);
+}
+.switch a + a {
+  border-left: 1px solid var(--ink);
+}
+.switch a:hover {
+  color: var(--red);
+}
+.switch a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.walkstage {
+  position: relative;
+  height: calc(100svh - 16.875rem);
+  min-height: 37.5rem;
+  max-height: 53.75rem;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+.shots {
+  position: absolute;
+  inset: 0;
+}
+
+.drawn {
+  position: absolute;
+  inset: 3.75rem 6% 3.75rem 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.drawn svg {
+  width: min(100%, 35rem);
+  height: min(70%, 26.25rem);
+}
+.drawn em {
+  font: italic 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+}
+.walkstage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #000000b3 0%, #0000009c 18%, #0000006e 34%, #00000038 50%, #00000012 64%, transparent 76%),
+    linear-gradient(0deg, #00000080, transparent 34%);
+}
+.walkstage.paper::after {
+  opacity: 0;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem var(--pad) 4rem;
+}
+.strip button {
+  display: block;
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+.strip img,
+.strip i {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 5.75rem;
+  object-fit: cover;
+  background: var(--tint);
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+.strip i {
+  padding: 0.625rem;
+}
+.strip i svg {
+  width: 100%;
+  height: 100%;
+}
+.strip span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.625rem;
+  height: 1.625rem;
+  display: grid;
+  place-items: center;
+  font: 700 var(--fs-sm)/1 var(--sans);
+  background: var(--ink);
+  color: #fff;
+}
+.strip b {
+  display: block;
+  margin-top: 0.5rem;
+  font: 500 var(--fs-sm)/1.25rem var(--sans);
+}
+.strip button:is(:hover, [aria-pressed="true"]) > img,
+.strip button:is(:hover, [aria-pressed="true"]) > i {
+  opacity: 1;
+}
+.strip [aria-pressed="true"] {
+  box-shadow: 0 -4px 0 var(--red);
+}
+.strip [aria-pressed="true"] span {
+  background: var(--red);
+}
+.strip [aria-pressed="true"] b {
+  color: var(--red);
+}
+@media (max-width: 1000px) {
+  .strip {
+    grid-template-columns: repeat(8, 9.375rem);
+    overflow-x: auto;
+  }
+}
+@media (max-width: 860px) {
+  .walkstage {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .shots {
+    position: relative;
+    inset: auto;
+    height: 62vw;
+    min-height: 18.75rem;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .walkstage::after {
+    display: none;
+  }
+  .drawn {
+    inset: 1.5rem 1.25rem;
+  }
+  .strip {
+    padding: 4px 1.25rem 3rem;
+  }
+}
+
+@media (min-width: 861px) {
+  .shots {
+    right: 50%;
+    overflow: hidden;
+  }
+  .walkstage::after {
+    right: 50%;
+    background: linear-gradient(0deg, #000000c7 0%, #000000a8 35%, #00000070 58%, transparent 82%);
+  }
+  .drawn {
+    inset: 1.5rem 2.5rem 21.5625rem;
+    gap: 0.75rem;
+  }
+  .drawn svg {
+    height: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .shots {
+    flex: none;
+    height: 56vw;
+    min-height: 16.25rem;
+  }
+}
+
+/* Story Map: the map stays in place and the cards scroll over it */
+.storypage .tourhead {
+  padding: 1.75rem var(--pad);
+}
+.storypage > .credit {
+  padding: 0 var(--pad) 2.5rem;
+}
+.trail {
+  position: relative;
+}
+.trailmap {
+  position: sticky;
+  top: 3.6875rem;
+  height: calc(100svh - 3.6875rem);
+  overflow: hidden;
+  background: var(--map);
+  border-block: 1px solid var(--line);
+}
+.trailmap > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.trailcards {
+  position: relative;
+  z-index: 2;
+  width: 26.25rem;
+  margin: calc(3.6875rem - 100svh) var(--pad) 0 auto;
+  padding: 22vh 0 30vh;
+  pointer-events: none;
+}
+.tcard {
+  pointer-events: auto;
+  background: var(--card-on);
+  margin-top: 44vh;
+  border-top: 4px solid #0000;
+  background-clip: padding-box;
+  transition: border-color 0.4s;
+}
+.tcard.now {
+  border-color: var(--red);
+}
+.tcard.open {
+  margin-top: 0;
+  padding: 1.75rem;
+}
+.tcard figure {
+  position: relative;
+}
+.tcard figure img {
+  display: block;
+  width: 100%;
+  height: 16.875rem;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.tcard figure svg {
+  display: block;
+  width: 100%;
+  height: 15.625rem;
+  padding: 1.75rem 1.75rem 2.125rem;
+  box-sizing: border-box;
+  background: var(--tint);
+}
+.tcard figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  text-align: center;
+  font: italic 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+}
+.tcard > div {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.tcard h2 {
+  display: flex;
+  gap: 0.75rem;
+}
+.tcard h2 span {
+  color: var(--red);
+}
+.tcard p {
+  font: 400 var(--fs-base)/1.5625rem var(--sans);
+  color: var(--body);
+  margin-top: 0.5rem;
+}
+.tcard p.sub {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+}
+.tcard .links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tcard .links a:hover {
+  color: var(--red);
+}
+.tcard .hint {
+  color: var(--red);
+  font-weight: 600;
+}
+article.tcard.sub {
+  margin-top: 18vh;
+  display: grid;
+  grid-template-columns: 8.125rem minmax(0, 1fr);
+}
+article.tcard.sub figure img,
+article.tcard.sub figure svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0;
+}
+article.tcard.sub figure svg {
+  padding: 0.875rem 0.75rem 2.75rem;
+}
+article.tcard.sub > div {
+  padding: 1rem 1.125rem 1.125rem;
+}
+article.tcard.sub p {
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+}
+article.tcard.nopic {
+  display: block;
+}
+.insq {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.sq .insq {
+  opacity: 1;
+  pointer-events: auto;
+}
+.trailmap.near :is(#tour, .tourart) .stop circle,
+.trailmap.near :is(#tour, .tourart) .stop .no {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.72);
+}
+.trailmap.near :is(#tour, .tourart) .nm {
+  font-size: 10.5px;
+  stroke-width: 3px;
+}
+.trailmap.near :is(#tour, .tourart) .sm {
+  font-size: 9.5px;
+}
+.trailmap.near :is(#tour, .tourart) .sb {
+  font-size: 9px;
+}
+.trailmap.sq :is(#tour, .tourart) .nm {
+  font-size: 13px;
+}
+.trailmap.near.sq :is(#tour, .tourart) .stop circle,
+.trailmap.near.sq :is(#tour, .tourart) .stop .no {
+  transform: none;
+}
+.trailmap.near .north {
+  opacity: 0;
+}
+:is(#tour, .tourart) .north {
+  transition: opacity 0.3s;
+}
+.trailmap.sq :is(#tour, .tourart) .zoom .lead {
+  opacity: 0;
+}
+.jump {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  bottom: 1.5rem;
+  display: flex;
+  background: var(--card-on);
+  border: 1px solid var(--ink);
+}
+.jump button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font: 600 var(--fs-base)/1 var(--sans);
+}
+.jump button + button {
+  border-left: 1px solid var(--line);
+}
+.jump button:hover {
+  color: var(--red);
+}
+.jump [aria-current="true"] {
+  background: var(--red);
+  color: #fff !important;
+}
+
+@media (max-width: 520px) {
+  .switch {
+    width: 100%;
+  }
+  .switch a {
+    flex: 1;
+    padding-inline: 4px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: var(--fs-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard,
+  .insq {
+    transition: none;
+  }
+}
+
+.metro {
+  --c: var(--ink);
+}
+.metro button {
+  text-align: left;
+}
+
+@media (min-width: 1201px) {
+  .metro {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 0.5rem;
+  }
+}
+@media (max-width: 1200px) {
+  .metro {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 560px) {
+  .switch {
+    flex-wrap: wrap;
+  }
+  .switch a {
+    flex: 1 0 50%;
+    box-sizing: border-box;
+  }
+  .switch a:nth-child(3) {
+    border-left: 0;
+  }
+  .switch a:nth-child(n + 3) {
+    border-top: 1px solid var(--ink);
+  }
+}
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(23.75rem, 34%);
+  gap: 1.875rem;
+  height: 38.75rem;
+  margin-left: calc(-1 * var(--pad));
+}
+
+.gzoom {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.gzoom button {
+  width: 3rem;
+  height: 3rem;
+  background: var(--card-on);
+  color: var(--ink);
+  font: 600 var(--fs-base)/1 var(--sans);
+  border: 1px solid #0000001a;
+  display: grid;
+  place-items: center;
+}
+.gzoom button:not(:last-child) {
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+.gzoom button:hover {
+  color: var(--red);
+}
+
+@media (max-width: 1000px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    height: auto;
+  }
+  .guide {
+    margin-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .gzoom {
+    top: 0.75rem;
+    left: auto;
+    right: 0.75rem;
+  }
+  .switch a:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
+/* Explore Map: the map fills the page, with a small drawing at each place and a floating panel to search and read */
+.explorepage .tourhead {
+  padding: 1.75rem var(--pad) 1.5rem;
+}
+.explorepage > .credit {
+  padding: 0 var(--pad) 2.5rem;
+}
+.xstage {
+  position: relative;
+  height: max(40rem, calc(100svh - 10rem));
+  border-block: 1px solid var(--line);
+}
+.xmap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ebe4d4;
+}
+.xmap > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.xmap > svg:active {
+  cursor: grabbing;
+}
+.xmap .gzoom {
+  left: auto;
+  right: 1.5rem;
+  top: auto;
+  bottom: 1.5rem;
+}
+.xroute path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.xroute .case {
+  stroke: #fff;
+  stroke-width: 7;
+}
+.xroute .dash {
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 7;
+}
+.xp {
+  cursor: pointer;
+  outline: 0;
+  transition: opacity 0.2s;
+}
+.xf {
+  fill: #0000;
+}
+.xm path {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: #fbf8ee;
+  transition: fill 0.3s;
+}
+.xm :is(.t, .br) {
+  fill: none;
+  stroke-width: 1.2;
+}
+.xm .br {
+  stroke: #17171740;
+}
+.xm .xhalo path {
+  stroke: #fbf8ee;
+  stroke-width: 14;
+}
+.xm .xhalo :is(.t, .br) {
+  display: none;
+}
+.xp:is(:hover, :focus-visible, .on, .hot, .kin) .xart {
+  & .rf {
+    fill: #a5523c;
+  }
+  & .wl {
+    fill: #d9a184;
+  }
+  & .wd {
+    fill: #6b4430;
+  }
+  & .wd0 {
+    fill: #3d2a20;
+  }
+  & .fr {
+    fill: #c22b33;
+  }
+  & .gd {
+    fill: #dba63c;
+  }
+  & .pt {
+    fill: #c0704c;
+  }
+  & .st {
+    fill: #b9b1a0;
+  }
+  & .wt {
+    fill: #a9c9cd;
+  }
+  & .fan {
+    fill: #8c5b3f;
+  }
+  & .pn {
+    fill: #4a2f22;
+  }
+  & .bd {
+    fill: #e6c27a;
+  }
+  & .sh {
+    fill: #d9a184;
+  }
+}
+.xm {
+  transition: transform 0.2s;
+}
+.xb rect {
+  fill: var(--ink);
+}
+.xb text {
+  font: 700 12px var(--sans);
+  fill: #fff;
+  text-anchor: middle;
+}
+.xn {
+  font: 700 15px var(--sans);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #f5f0e4;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.xp.sub .xn {
+  font-size: 14px;
+  font-weight: 600;
+}
+.xp:is(:hover, :focus-visible, .on, .hot) .xm {
+  transform: scale(1.18);
+}
+.xp:is(:hover, :focus-visible, .on, .hot) .xb rect {
+  fill: var(--red);
+}
+.xp:focus-visible .xf {
+  stroke: var(--red);
+  stroke-width: 2;
+}
+.xp.on .xn {
+  fill: var(--red);
+}
+.xmap:not(.mid) .xp.sub:not(.on, .hot),
+.xmap:not(.near) .xp.east:not(.all, .hot),
+.xmap.near .xp.all,
+.xp.out {
+  display: none;
+}
+.xp.sub .xn {
+  display: none;
+}
+.xp.sub:is(:hover, :focus-visible, .on, .hot) .xn {
+  display: inline;
+}
+.xmap.far .xp:not(.on, :hover) .xn {
+  display: none;
+}
+.xpanel {
+  position: absolute;
+  z-index: 2;
+  left: 1.5rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 25rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--card-on);
+  box-shadow: 0 8px 28px #0000002e;
+  padding: 0 1.25rem 1.25rem;
+  scrollbar-width: thin;
+}
+.xpanel [hidden] {
+  display: none !important;
+}
+.xsearch {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 -1.25rem;
+  padding: 1rem 1.25rem 0.875rem;
+  background: var(--card-on);
+}
+.xsearch input {
+  flex: 1;
+  min-width: 0;
+  height: 2.875rem;
+  box-sizing: border-box;
+  padding: 0 0.875rem 0 2.625rem;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  font: 400 var(--fs-base)/1.5rem var(--sans);
+  color: var(--ink);
+  border-radius: 0;
+  appearance: none;
+}
+.xsearch [data-icon] {
+  position: absolute;
+  left: 2.125rem;
+  display: grid;
+}
+.xsearch input:focus-visible {
+  outline: 2px solid var(--ink);
+}
+#xone h2 {
+  margin-top: 1.125rem;
+}
+.xpanel p {
+  margin-top: 0.5rem;
+  font: 400 var(--fs-base)/1.5625rem var(--sans);
+  color: var(--body);
+}
+.xpanel h3 {
+  margin: 1.625rem 0 0.75rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--ink);
+}
+.xitems {
+  display: grid;
+  gap: 0.625rem;
+}
+.xitems button {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.75rem;
+  text-align: left;
+  background: var(--tint);
+  transition: background 0.15s;
+}
+.xitems button:hover {
+  background: var(--tint);
+}
+.xb.none {
+  display: none;
+}
+.xthumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  background: #fff;
+  font: 700 var(--t4)/1 var(--sans);
+  box-shadow: 0 1px 4px #0003;
+}
+.xthumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xt {
+  align-self: center;
+  min-width: 0;
+}
+.xt b {
+  display: block;
+  font: 700 var(--fs-base)/1.375rem var(--sans);
+}
+.xpanel em {
+  font-style: normal;
+  color: var(--red);
+  margin-right: 0.5625rem;
+}
+.xt > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  font: 400 var(--fs-sm)/1.25rem var(--sans);
+  color: var(--body);
+}
+.xitems .sub {
+  padding-left: 1.5rem;
+}
+.xitems .sub button {
+  grid-template-columns: 3rem minmax(0, 1fr);
+  padding: 0.5rem 0.625rem;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+.xitems .sub button:hover {
+  background: var(--tint);
+}
+.xitems .sub .xthumb {
+  width: 3rem;
+  height: 3rem;
+  border-width: 2px;
+  font-size: var(--fs-sm);
+}
+.xitems .sub b {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.xitems .sub .xt > span {
+  -webkit-line-clamp: 1;
+}
+#xone {
+  outline: 0;
+}
+.xback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 4px 0 0.75rem;
+  font: 600 var(--fs-base)/1.375rem var(--sans);
+}
+.xback:hover {
+  color: var(--red);
+}
+#xone figure {
+  position: relative;
+  margin-inline: -1.25rem;
+  aspect-ratio: 4/3;
+  background: var(--tint);
+}
+#xone figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+#xone figure span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: italic 400 var(--fs-sm)/1.25rem var(--small);
+  color: var(--body);
+}
+.xtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 1rem;
+  padding: 0.875rem 0;
+}
+.xtop a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 var(--fs-base)/1.375rem var(--sans);
+}
+.xtop a svg path {
+  stroke: currentColor;
+}
+.xtop a:hover,
+.xpix:hover {
+  color: var(--red);
+}
+.xpix {
+  display: block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  font: 500 var(--fs-base)/1.375rem var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.xkin {
+  border-top: 1px solid var(--line);
+}
+.xkin button {
+  width: 100%;
+  padding: 0.5625rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font: 400 var(--fs-base)/1.375rem var(--sans);
+}
+.xkin button:hover {
+  color: var(--red);
+}
+.xkin em {
+  display: inline-block;
+  min-width: 1.375rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm,
+  .xp,
+  .xm path {
+    transition: none;
+  }
+}
+/* The open stop and the places that belong to it read as one group: joined by lines, shown in colour and, where there is room, named */
+.xroute .link {
+  display: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+}
+.xmap.mid .xroute .link.on:not(.east),
+.xmap.near .xroute .link.on {
+  display: inline;
+}
+.xp.sub.kin:not(.east) .xn {
+  display: inline;
+}
+.xsearch input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0.4);
+}
+/* One place open: everything fits the panel. The photograph takes the height that is left, Previous and Next stay at the bottom */
+.xpanel:has(#xone:not([hidden])) {
+  padding-bottom: 0;
+}
+.xpanel:has(#xone:not([hidden])) .xsearch {
+  display: none;
+}
+#xone .xback {
+  padding: 0;
+}
+#xone h2 {
+  margin-top: 1.125rem;
+}
+#xone p {
+  margin-top: 0.625rem;
+  font-size: var(--fs-base);
+  line-height: 1.5rem;
+  color: var(--ink);
+}
+#xone .xsub {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  color: var(--body);
+}
+#xone h3 {
+  margin: 1.125rem 0 4px;
+  color: var(--body);
+}
+#xone .xkin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  border-top: 0;
+}
+#xone .xkin button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 2rem;
+  align-items: center;
+  padding: 4px 0;
+  border: 0;
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+}
+#xone .xkin li:only-child {
+  grid-column: 1/-1;
+}
+#xone .turn {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 1rem -1.25rem 0;
+  padding: 0.5rem;
+  background: var(--tint);
+}
+#xone .turn .btn {
+  border: 0;
+  padding-inline: 0.75rem;
+  font-weight: 600;
+}
+@media (min-width: 860.02px), (min-width: 600px) and (min-aspect-ratio: 1301/900) {
+  .xpanel:has(#xone:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+  }
+  #xone {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  #xone > * {
+    flex: none;
+  }
+  #xone .xback {
+    align-self: flex-start;
+  }
+  #xone figure {
+    flex: 1 1 6.875rem;
+    min-height: 6.875rem;
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 860px) {
+  #xone .xkin button,
+  .xtop :is(a, button) {
+    min-height: 2.75rem;
+  }
+  .xpix {
+    padding-block: 0.6875rem;
+    margin-top: 0;
+  }
+}
+
+/* Explore map panel: slim and black. In the list a red line runs down the left through every place, with one place open it runs down the panel's edge */
+@media (min-width: 860.02px), (min-width: 600px) and (min-aspect-ratio: 1301/900) {
+  .xpanel {
+    width: 18.75rem;
+  }
+  #xone figure {
+    min-height: 5.625rem;
+  }
+}
+.xpanel {
+  background: var(--ink);
+  color: #fff;
+  scrollbar-color: #666 var(--ink);
+}
+.xpanel p,
+#xone p {
+  font-size: var(--fs-base);
+  line-height: 1.4375rem;
+  color: var(--on-dark);
+}
+.xpanel h3 {
+  color: #fff;
+}
+.xpanel em {
+  color: var(--red-light);
+}
+.xpanel :is(button, a):focus-visible {
+  outline-color: #fff;
+}
+.xsearch {
+  background: var(--ink);
+}
+.xsearch input {
+  background: var(--raised);
+  border-color: #ffffff40;
+  color: #fff;
+}
+.xsearch input::placeholder {
+  color: var(--on-dark-2);
+  opacity: 1;
+}
+.xsearch input:focus-visible {
+  outline-color: #fff;
+}
+.xsearch [data-icon],
+.xback [data-icon],
+#xone .turn [data-icon] {
+  filter: invert(1);
+}
+.xsearch input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(2);
+}
+/* The list starts right below the search. The tour's basic facts sit beside the page title, or below it on phones */
+#xlist #xcount {
+  margin: 0.25rem 0 0.5rem;
+}
+.tourinfo {
+  flex: 1 1 19rem;
+  font: 400 var(--fs-base)/1.375rem var(--sans);
+  color: var(--body);
+}
+.tourinfo p {
+  max-width: 36rem;
+}
+.tourinfo b {
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (min-width: 861px) {
+  .tourinfo {
+    text-align: right;
+  }
+  .tourinfo p {
+    margin-left: auto;
+  }
+}
+@media (min-width: 1100px) {
+  .tourinfo p {
+    max-width: none;
+  }
+  .tourinfo p + p {
+    white-space: nowrap;
+  }
+}
+#xlist .xitems {
+  gap: 0;
+}
+#xlist .xitems li {
+  position: relative;
+  padding: 0;
+}
+#xlist .xitems button {
+  position: relative;
+  grid-template-columns: 2.8125rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5625rem 0;
+  background: none;
+  border: 0;
+}
+#xlist .xthumb {
+  width: 2.8125rem;
+  height: 2.8125rem;
+  border-width: 2px;
+  font-size: var(--fs-base);
+  color: var(--ink);
+  justify-self: center;
+  align-self: center;
+}
+#xlist .sub .xthumb {
+  width: 1.9375rem;
+  height: 1.9375rem;
+}
+#xlist .xt b {
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+}
+#xlist .sub .xt b {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.xt > span {
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  color: var(--on-dark-2);
+}
+#xlist .xitems button:hover b,
+.xback:hover,
+.xtop a:hover,
+.xpix:hover,
+#xone .xkin button:hover {
+  color: var(--red-light);
+}
+#xone .xtop {
+  padding: 0.625rem 0;
+}
+#xone figure {
+  background: var(--raised);
+}
+#xone figure span {
+  color: var(--on-dark-2);
+}
+#xone h2 {
+  margin-top: 0.875rem;
+}
+#xone p {
+  margin-top: 0.5rem;
+  line-height: 1.375rem;
+}
+#xone .xsub {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  color: var(--on-dark-2);
+}
+#xone h3 {
+  margin: 0.75rem 0 2px;
+  color: var(--on-dark-2);
+}
+#xone .xkin button {
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+}
+#xone .turn {
+  margin-top: 0.75rem;
+  background: var(--raised);
+}
+#xone .turn .btn {
+  padding-inline: 0.5rem;
+}
+#xone .turn .btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+#xone .turn .btn:hover [data-icon] {
+  filter: none;
+}
+#xone .turn .btn:hover svg path {
+  stroke: none;
+}
+
+/* Responsive sizes: headings, pictures and the house animation follow the screen */
+.brand img {
+  width: 9.375rem;
+  height: auto;
+}
+.foot-top img {
+  width: clamp(11.5rem, 40vw, 16rem);
+  height: auto;
+}
+.info dt {
+  flex: none;
+}
+.visit .tourhead {
+  margin-bottom: 0.75rem;
+}
+:is(.walkpage, .storypage, .explorepage) .tourhead {
+  margin-bottom: 0;
+}
+@media (max-width: 1440px) {
+  .hero {
+    height: clamp(24rem, 51.4vw, 46.25rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    height: auto;
+  }
+  .hero img {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+  .split::after {
+    height: clamp(13rem, 58vw, 27rem);
+  }
+  .story img {
+    height: clamp(12.5rem, 56vw, 26rem);
+  }
+  .phase {
+    grid-template-rows: clamp(13rem, 56vw, 26rem) auto;
+  }
+  .frame .cmp,
+  .view .frame {
+    max-height: 80svh;
+  }
+  .more {
+    font-size: var(--fs-sm);
+  }
+  .more .btn {
+    font-size: var(--fs-sm);
+    padding-inline: 0.75rem;
+  }
+}
+/* Tablets: title beside the house drawing, cards and publications two in a row */
+@media (min-width: 620px) and (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 2rem 1rem;
+  }
+  .hero img {
+    margin-top: 0;
+  }
+  .sec .cards,
+  .pubs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .pub .cover {
+    height: 14rem;
+    margin-bottom: 1.25rem;
+  }
+  .pub .cover img {
+    max-height: 13rem;
+  }
+}
+/* Phones: smaller frames around pictures so the pictures get the room */
+@media (max-width: 619px) {
+  .pub {
+    padding: 1.25rem;
+  }
+  .pub .cover {
+    height: auto;
+    margin-bottom: 1.25rem;
+  }
+  .pub .cover img {
+    max-height: 15rem;
+    max-width: 80%;
+  }
+  .pub p {
+    white-space: normal;
+  }
+  .areas li {
+    line-height: 1.5;
+  }
+}
+/* Phones: photographs and paintings two in a row, with text sized to stay readable in the narrower cards */
+@media (max-width: 619px) {
+  .sec .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sec .card {
+    padding: 0.5rem;
+  }
+  .sec .mount {
+    aspect-ratio: 4/3;
+    margin-bottom: 0.75rem;
+  }
+  .sec .num {
+    top: 0.375rem;
+    left: 0.375rem;
+    font-size: var(--fs-xs);
+    line-height: 1rem;
+    padding: 2px 0.375rem;
+  }
+  .sec .name {
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 0.375rem;
+  }
+  .sec .name h3 {
+    flex: 0 1 100%;
+    overflow-wrap: break-word;
+  }
+  .sec .badge {
+    margin-left: 0;
+    line-height: 1.375rem;
+  }
+  .sec .card p {
+    font-size: var(--fs-sm);
+    line-height: 1.25rem;
+    -webkit-line-clamp: 3;
+    margin-bottom: 0.75rem;
+  }
+  .sec .card .go {
+    padding-block: 0.625rem 0.25rem;
+    gap: 0.375rem;
+    font-size: var(--fs-sm);
+    line-height: 1.25rem;
+  }
+}
+/* Phones: the house drawing sits below the title, so give it room before the next section */
+@media (max-width: 619px) {
+  .hero {
+    padding-bottom: 3rem;
+  }
+}
+/* Phones: a taller photograph above About the exhibition */
+@media (max-width: 619px) {
+  .split:not(#intro)::after {
+    height: min(92vw, 70svh);
+  }
+}
+/* Phones: the count sits above its button, both centred */
+@media (max-width: 619px) {
+  .more {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+/* Phones and tablets held upright: stacked footer. Contact details have the icon above its text */
+@media (max-width: 860px), (max-width: 1024px) and (orientation: portrait) {
+  .foot-mid {
+    flex-direction: column;
+  }
+  .legal {
+    justify-items: start;
+  }
+  .foot-top nav {
+    padding-inline: 0;
+  }
+  .foot-mid ul:not(.legal) li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+  .foot-mid ul:not(.legal) li:first-child [data-icon] {
+    margin-left: -3px;
+  }
+  /* Line between the contact details and the policy links, as wide as the line above */
+  .foot-mid .legal {
+    border-top: 1px solid var(--line);
+    margin-inline: -0.625rem;
+    padding: 1.75rem 0.625rem 0;
+  }
+}
+/* Phones: footer menu in two columns. Logo, menu, contact details and policy links share one left edge */
+@media (max-width: 619px) {
+  .foot-top nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    width: 100%;
+    justify-items: start;
+    text-align: left;
+  }
+  .foot-top nav a {
+    white-space: nowrap;
+  }
+  .foot-mid {
+    padding-inline: 0;
+  }
+  .foot-mid .legal {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 380px) {
+  .top nav a {
+    padding-inline: 20px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand img {
+    width: 8.25rem;
+  }
+  .card,
+  .themes .card {
+    padding: 0.625rem;
+  }
+  .listen .btn {
+    padding-inline: 0.625rem;
+    font-size: var(--fs-base);
+  }
+}
+/* Project title: the name stays on one line with the dates below, so on phones its size follows the screen width */
+#intro h1 {
+  white-space: nowrap;
+}
+/* Phones and small tablets: the three columns read as part of the Project introduction above, with titles between its heading and the body text in size */
+@media (max-width: 860px) {
+  #intro > div {
+    padding-bottom: 0;
+  }
+  .tri {
+    padding-top: 1.75rem;
+  }
+  .tri h2 {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Short, wide screens such as a phone on its side */
+@media (min-width: 861px) and (max-height: 560px) {
+  .hero {
+    height: auto;
+    min-height: 22rem;
+    padding-block: 1rem;
+  }
+  .split {
+    min-height: 0;
+  }
+  #intro {
+    min-height: 30rem;
+  }
+  .time {
+    grid-template-rows: auto;
+  }
+}
+/* Hero sections follow the device height. Exhibition: fills the screen below the menu except on phones, held back on upright tablets where it would be mostly empty. Project: fills it on wide screens (above), and its photograph follows the screen on phones */
+@media (min-width: 861px) {
+  .hero {
+    height: max(22rem, min(calc(100svh - var(--top-h, 3.8125rem)), 75vw));
+  }
+}
+@media (min-width: 620px) and (max-width: 860px) {
+  .hero {
+    min-height: min(calc(100svh - var(--top-h, 3.8125rem)), 75vw);
+  }
+}
+/* Phones: the Exhibition hero is as tall as its content, so no empty space opens above the title */
+@media (max-width: 619px) {
+  .hero {
+    padding-top: 2rem;
+  }
+}
+@media (max-width: 860px) {
+  #intro::after {
+    height: clamp(13rem, 42svh, 27rem);
+  }
+}
+/* Phones: one heading scale for every page. t1 page titles, t2 section titles, t3 titles inside a section.
+   t2 follows the Project title, which is sized to stay on one line, so no section title is larger than it */
+@media (max-width: 619px) {
+  .story > h2 {
+    margin-bottom: 1.25rem;
+  }
+  .story h3 {
+    margin-bottom: 0.75rem;
+  }
+}
+/* Open menu on phones and tablets: the header simply grows downwards. Same paper, same side margins, no line between the two */
+@media (max-width: 860px) {
+  .top nav {
+    padding: 0 var(--pad) 0.5rem;
+    background: var(--paper) url(../img/paper.jpg) 0 -3.6875rem;
+    max-height: calc(100dvh - 3.6875rem);
+    overflow-y: auto;
+    box-shadow: 0 16px 24px -12px #0000002e;
+  }
+  .top nav a,
+  .top nav a[aria-current] {
+    flex: none;
+    padding: 0.875rem 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .top nav a:first-child {
+    border-top-color: transparent;
+  }
+  .top nav a:focus-visible {
+    outline-offset: -3px;
+  }
+  .top:has(nav.on) {
+    border-bottom-color: transparent;
+  }
+  .burger {
+    min-width: 4.75rem;
+  }
+}
+/* Tablets: the nine areas have a one-line title above two columns, with a line between them */
+@media (min-width: 620px) and (max-width: 1100px) {
+  main .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0;
+  }
+  main .areas > * {
+    padding-inline: var(--pad);
+  }
+  main .areas h2 {
+    grid-column: 1/-1;
+  }
+  main .areas h2 br {
+    display: none;
+  }
+  main .areas ul + ul {
+    margin-top: 0;
+  }
+  main .areas ul:nth-child(2) {
+    border: 0 !important;
+    border-right: 1px solid var(--line) !important;
+  }
+}
+/* Phones: a smaller logo. The mark shrinks more than the name, so the small second line stays readable */
+@media (max-width: 619px) {
+  .brand {
+    gap: 0.5rem;
+  }
+  .brand img {
+    width: 7.25rem;
+  }
+  .mark {
+    grid-template-columns: 1.4375rem 1.4375rem;
+    gap: 2px 3px;
+  }
+  .mark i {
+    height: 0.75rem;
+  }
+}
+/* Icons are drawn at a fixed size, so step them up with the text on large screens */
+@media (min-width: 1680px) {
+  :is([data-icon], .gwalk) svg {
+    zoom: 1.22;
+  }
+}
+@media (min-width: 2200px) {
+  :is([data-icon], .gwalk) svg {
+    zoom: 1.5;
+  }
+}
+.switch.onmap {
+  position: absolute;
+  z-index: 1;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: auto;
+  flex-wrap: nowrap;
+  background: var(--card-on);
+}
+.storypage .switch.onmap {
+  left: var(--pad);
+}
+.switch.onmap a {
+  flex: none;
+  white-space: nowrap;
+}
+.switch.onmap a + a {
+  border-top: 0;
+  border-left: 1px solid var(--ink);
+}
+@media (min-width: 860.02px), (min-width: 600px) and (min-aspect-ratio: 1301/900) {
+  .explorepage .switch.onmap {
+    left: 21.25rem;
+  }
+}
+@media (max-width: 860px) {
+  .switch.onmap,
+  .storypage .switch.onmap {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+  .switch.onmap a {
+    padding: 0.6875rem 0.75rem;
+    font-size: var(--fs-sm);
+  }
+}
+
+/* Explore list: one block per stop, divided by a hairline. Places close to a stop sit under its name, indented, smaller and without a picture */
+#xlist .xitems li:not(.sub) {
+  border-top: 1px solid var(--line-dark);
+}
+#xlist .xitems li:not(.sub):first-child {
+  border-top: 0;
+}
+#xlist .xitems li:has(+ li:not(.sub)),
+#xlist .xitems li:last-child {
+  padding-bottom: 0.375rem;
+}
+#xlist .xitems li:not(.sub) {
+  padding-top: 0.375rem;
+}
+#xlist .xitems button {
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 0.5rem 0;
+}
+#xlist .xthumb {
+  width: 3rem;
+  height: 3rem;
+}
+#xlist .xt b {
+  font-size: var(--fs-base);
+  line-height: 1.375rem;
+}
+#xlist .xwhere {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+  font: 400 var(--fs-sm)/1.25rem var(--sans);
+  color: var(--on-dark-2);
+}
+#xlist .xwhere [data-icon] {
+  filter: invert(1);
+  opacity: 0.7;
+}
+#xlist .xwhere svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  zoom: 1;
+}
+#xlist .xitems .sub button {
+  display: block;
+  min-height: 0;
+  padding: 0.3125rem 0 0.3125rem 5rem;
+}
+#xlist .xitems .sub button::before {
+  content: "";
+  position: absolute;
+  left: 4.0625rem;
+  top: 0.875rem;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 50%;
+  background: #ffffff8c;
+}
+#xlist .xitems .sub .xt b {
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--on-dark);
+}
+#xlist .xitems .sub button:hover b {
+  color: var(--red-light);
+}
+#xlist .xof {
+  display: none;
+}
+#xlist.found .xitems .sub {
+  border-top: 1px solid var(--line-dark);
+}
+#xlist.found .xitems .sub button {
+  padding: 0.625rem 0;
+}
+#xlist.found .xitems .sub button::before {
+  content: none;
+}
+#xlist.found .xof {
+  display: block;
+  font: 400 var(--fs-sm)/1.25rem var(--sans);
+  color: var(--on-dark-2);
+}
+#xlist.found .xitems .sub .xt b {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  #xlist .xitems .sub button {
+    padding-block: 0.75rem;
+  }
+  #xlist .xitems .sub button::before {
+    top: 1.3125rem;
+  }
+}
+
+/* The Taumadhi photograph is wide: keep the Nyatapola temple in view where a frame is narrow */
+img[src*="taumadhi.jpg"] {
+  object-position: 14% 50% !important;
+}
+
+/* Tour maps on phones and upright tablets, like a maps app: the map fills the screen, the places sit in a sheet to pull up (pullSheet in app.js), and the page itself does not scroll */
+.grip,
+.sheethead,
+.osm,
+.onsmall {
+  display: none;
+}
+@media (max-width: 599.98px), (max-width: 860px) and (max-aspect-ratio: 13/9) {
+  main:has(.app) + footer,
+  .visit:has(.app) > :is(.credit, .lead),
+  .onwide {
+    display: none;
+  }
+  .onsmall {
+    display: inline;
+  }
+  .visit:has(.app) {
+    padding: 0;
+  }
+  .visit:has(.app) .tourhead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .app {
+    position: relative;
+    height: calc(100svh - var(--top, 3.6875rem)) !important;
+    min-height: 22rem;
+    overflow: hidden;
+    border: 0;
+    background: var(--map);
+  }
+  .osm {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0.5rem;
+    bottom: calc(var(--sh, 0px) + 0.375rem);
+    padding: 0.125rem 0.375rem;
+    font: 400 var(--fs-xs)/1rem var(--small);
+    color: var(--body);
+    background: #f6f3e8cc;
+    transition: bottom 0.3s;
+  }
+  .app .sheet {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 0;
+    width: auto;
+    max-width: 36rem;
+    margin: 0 auto;
+    height: 42%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    touch-action: none;
+    transition: height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 -6px 24px #0000003d;
+  }
+  .app .sheet[data-at="full"] {
+    touch-action: pan-y;
+  }
+  .app .sheet.pull {
+    transition: none;
+  }
+  .grip {
+    display: grid;
+    place-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    width: 100%;
+    height: 1.625rem;
+    background: inherit;
+    touch-action: none;
+    cursor: grab;
+  }
+  .grip i {
+    width: 2.75rem;
+    height: 0.25rem;
+    background: currentColor;
+    opacity: 0.4;
+  }
+  .grip:focus-visible {
+    outline-offset: -3px;
+  }
+  .sheethead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding-top: 0.125rem;
+  }
+  .sheethead b {
+    font: 700 var(--t4)/1.5rem var(--serif);
+  }
+  .sheethead span {
+    font: 400 var(--fs-sm)/1.25rem var(--sans);
+    color: var(--on-dark-2);
+  }
+  .switch.onmap,
+  .storypage .switch.onmap {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+  /* Explore map */
+  .xmap > svg {
+    touch-action: none;
+  }
+  .xmap .gzoom {
+    right: 0.75rem;
+    bottom: calc(var(--sh, 0px) + 0.75rem);
+    gap: 0.25rem;
+    transition: bottom 0.3s;
+  }
+  .xmap .gzoom button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .app .xpanel {
+    padding: 0 1.25rem 1rem;
+  }
+  .xpanel .grip {
+    width: auto;
+    margin-inline: -1.25rem;
+    justify-self: stretch;
+    display: grid;
+    min-width: calc(100% + 2.5rem);
+  }
+  .xsearch {
+    top: 1.625rem;
+    z-index: 2;
+    padding-block: 0.625rem;
+  }
+  .xpanel:has(#xone:not([hidden])) .sheethead {
+    display: none;
+  }
+  #xone {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-content: start;
+  }
+  #xone > * {
+    grid-column: 1/-1;
+  }
+  #xone figure {
+    grid-column: 1;
+    grid-row: 2/6;
+    align-self: start;
+    margin: 0;
+    aspect-ratio: 1;
+  }
+  #xone > :is(h2, .xsub, p, .xpix) {
+    grid-column: 2;
+  }
+  #xone h2 {
+    margin-top: 0;
+  }
+  #xone h3 {
+    grid-row: 6;
+    margin-top: 0.875rem;
+  }
+  #xone .xkin {
+    grid-row: 7;
+  }
+  #xone .turn {
+    grid-row: 8;
+    margin-top: 0.875rem;
+  }
+  #xone .xtop {
+    position: sticky;
+    top: 1.625rem;
+    z-index: 2;
+    background: var(--ink);
+    padding: 0 0 0.375rem;
+  }
+  #xone .xpix {
+    padding-block: 0.375rem;
+    min-height: 0;
+  }
+  #xone .turn .btn {
+    min-height: 2.75rem;
+  }
+  .tourmap {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .tourmap::-webkit-scrollbar {
+    display: none;
+  }
+  .tourmap > svg {
+    width: auto;
+    max-width: none;
+    height: max(41rem, calc(100% - 15rem));
+    aspect-ratio: 1280/713;
+    border: 0;
+  }
+  .tourmap::after {
+    content: "";
+    display: block;
+    height: var(--sh, 15rem);
+  }
+  .app .tour {
+    display: block;
+    background: var(--card-on);
+  }
+  .app .places {
+    padding: 0.75rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .app .places h2 {
+    margin-bottom: 0;
+  }
+  .app .places ol {
+    columns: 1;
+  }
+  .app .places button {
+    padding-block: 0.625rem;
+  }
+  .app .places button:hover,
+  .app .places button[aria-pressed="true"] {
+    background: var(--tint);
+  }
+  /* Story map: the cards sit side by side over the map, to swipe */
+  .trailmap {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    border: 0;
+  }
+  .trail .osm {
+    bottom: auto;
+    top: 3.75rem;
+    left: 0.75rem;
+  }
+  .jump {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 1px 0 0;
+  }
+  .jump button {
+    flex: 1;
+    height: 3rem;
+  }
+  .trailcards {
+    position: absolute;
+    inset: auto 0 3.625rem;
+    width: auto;
+    margin: 0;
+    padding: 0 calc(50% - min(42vw, 11.5rem));
+    display: flex;
+    gap: 0.75rem;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  .trailcards::-webkit-scrollbar {
+    display: none;
+  }
+  article.tcard,
+  article.tcard.sub {
+    flex: 0 0 min(84vw, 23rem);
+    margin: 0;
+    scroll-snap-align: center;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    box-shadow: 0 4px 16px #00000029;
+  }
+  article.tcard:is(.open, .nopic) {
+    display: block;
+  }
+  article.tcard.open {
+    padding: 1rem 1.25rem;
+  }
+  article.tcard figure :is(img, svg),
+  article.tcard.sub figure :is(img, svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  article.tcard figure svg,
+  article.tcard.sub figure svg {
+    padding: 0.75rem 0.625rem 2.75rem;
+  }
+  article.tcard > div,
+  article.tcard.sub > div {
+    padding: 0.75rem 1rem 0.875rem;
+  }
+  article.tcard h2,
+  article.tcard.sub h2 {
+    gap: 0.5rem;
+  }
+  article.tcard p,
+  article.tcard.sub p {
+    margin-top: 0.25rem;
+    font-size: var(--fs-base);
+    line-height: 1.375rem;
+  }
+  article.tcard p.sub {
+    margin-top: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .sheet,
+  .osm,
+  .gzoom {
+    transition: none;
+  }
+}
+/* Phones on their side: short frame, the panel stays beside the map */
+@media (min-width: 600px) and (min-aspect-ratio: 1301/900) and (max-height: 560px) {
+  .xstage {
+    height: calc(100svh - 3.6875rem);
+    min-height: 17rem;
+  }
+  .xpanel {
+    left: 0.75rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+  }
+  .xmap .gzoom {
+    bottom: 0.75rem;
+  }
+  .explorepage .switch.onmap {
+    left: 20.5rem;
+    top: 0.75rem;
+  }
+  .explorepage .tourhead {
+    padding-block: 0.75rem;
+  }
+  .trailcards {
+    width: 19rem;
+  }
+  .tcard figure img,
+  .tcard figure svg {
+    height: 8rem;
+  }
+}
+/* Map option on tablets on their side: card and list in a panel beside the map */
+@media (min-width: 860.02px) and (max-width: 1160px), (min-width: 600px) and (max-width: 860px) and (min-aspect-ratio: 1301/900) {
+  .tourmap {
+    overflow: auto;
+    padding-left: 21.25rem;
+  }
+  .tourmap > svg {
+    width: auto;
+    max-width: none;
+    height: max(100%, 34rem);
+    aspect-ratio: 1280/713;
+    border: 0;
+  }
+}
+@media (min-width: 600px) and (min-aspect-ratio: 1301/900) and (max-height: 560px) {
+  .visit:has(.app) > :is(.tourhead, .lead) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .page.visit:has(.app) {
+    padding-top: 0;
+  }
+}
+@media (max-width: 599.98px), (max-width: 860px) and (max-aspect-ratio: 13/9) {
+  .trailmap .cap,
+  .trailmap :is(#tour, .tourart) > .sb {
+    display: none;
+  }
+}
+
+/* Explore map on phones: round photo pins, a floating search, and the sheet only when it is asked for. The two map options become tabs along the bottom */
+.xpic,
+.xfind,
+[data-shut] {
+  display: none;
+}
+@media (max-width: 599.98px), (max-width: 860px) and (max-aspect-ratio: 13/9) {
+  .app {
+    height: calc(100svh - var(--top, 3.6875rem) - 3.25rem - env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .switch.onmap,
+  .storypage .switch.onmap {
+    position: fixed;
+    z-index: 8;
+    inset: auto 0 0;
+    height: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: auto;
+    border: 0;
+    border-top: 1px solid var(--ink);
+    background: var(--card-on);
+  }
+  .switch.onmap a {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: var(--fs-base);
+  }
+  .xmap .xm,
+  .xmap .xb,
+  .xmap .xn {
+    display: none !important;
+  }
+  .xpic {
+    display: inline;
+    transition: transform 0.2s;
+  }
+  .xtail,
+  .xring {
+    fill: var(--red);
+  }
+  .xpad {
+    fill: #fff;
+  }
+  .xring {
+    filter: drop-shadow(0 2px 3px #0005);
+  }
+  .xface path {
+    stroke: var(--ink);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: #fbf8ee;
+  }
+  .xface :is(.t, .br) {
+    fill: none;
+    stroke-width: 1.1;
+  }
+  .xpic rect {
+    fill: var(--ink);
+  }
+  .xpic g > text {
+    font: 700 12px var(--sans);
+    fill: #fff;
+    text-anchor: middle;
+  }
+  .xsay {
+    display: none;
+    font: 700 14px var(--sans);
+    fill: var(--ink);
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #f5f0e4;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .xmap:not(.far) .xp:not(.sub) .xsay,
+  .xp:is(.on, .kin:not(.east)) .xsay {
+    display: inline;
+  }
+  .xmap .xp:is(.on, :focus-visible) .xpic {
+    transform: scale(1.22);
+  }
+  .xmap .xp:hover .xpic {
+    transform: none;
+  }
+  .xmap .xp.on:hover .xpic {
+    transform: scale(1.22);
+  }
+  .xp.on .xpic :is(.xtail, .xring) {
+    fill: var(--ink);
+  }
+  .xp.on .xpic rect {
+    fill: var(--red);
+  }
+  .xmap .xp:focus-visible .xring {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .xfind {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    position: absolute;
+    z-index: 2;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    max-width: 36rem;
+    margin: 0 auto;
+    height: 3rem;
+    padding: 0 1rem;
+    background: var(--card-on);
+    box-shadow: 0 3px 14px #00000033;
+    text-align: left;
+    font: 400 var(--fs-base)/1.5rem var(--sans);
+    color: var(--body);
+  }
+  .xfind span:not([data-icon]) {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .xfind small {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+    font: 600 var(--fs-sm)/1.5rem var(--sans);
+    color: var(--ink);
+  }
+  .xmap .gzoom button:not([data-z="0"]) {
+    display: none;
+  }
+  .xmap .gzoom button {
+    width: 3rem;
+    height: 3rem;
+    box-shadow: 0 3px 14px #00000033;
+  }
+  .sheethead {
+    position: relative;
+  }
+  [data-shut] {
+    display: block;
+    min-height: 2.25rem;
+    font: 600 var(--fs-base)/1.375rem var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sheethead span {
+    flex-basis: 100%;
+    margin-top: -0.25rem;
+  }
+  .app .xpanel[data-at="peek"] {
+    box-shadow: none;
+    visibility: hidden;
+    padding-block: 0;
+    transition:
+      height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s 0.32s;
+  }
+  /* Story map: the stop numbers move to the top, clear of the tabs */
+  .jump {
+    top: 0;
+    bottom: auto;
+    border-width: 0 0 1px;
+  }
+  .trail .osm {
+    top: 3.375rem;
+    left: 0.5rem;
+  }
+  .trailcards {
+    bottom: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xpic {
+    transition: none;
+  }
+}
+@media (max-width: 599.98px), (max-width: 860px) and (max-aspect-ratio: 13/9) {
+  .xmap.near .xp.east:not(.on) .xsay {
+    display: none;
+  }
+}
+/* Note on the Explore Map when a photograph's site is not on the tour */
+.explorepage > .note {
+  margin: 0 var(--pad) 1.5rem;
+}
+@media (max-width: 860px) {
+  .explorepage > .note {
+    margin: 0.75rem var(--pad);
+  }
+}
+/* Colour-blind visitors: icons use the same darker red as the links, and a selected place on the maps is marked by an outline and size, not by colour alone */
+:where(svg [stroke="#E40429"]) {
+  stroke: var(--red);
+}
+:where(svg [fill="#E40429"]) {
+  fill: var(--red);
+}
+.xp.on:not(:focus-visible) .xf {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.trailmap :is(#tour, .tourart) .stop:is(.on, [aria-pressed="true"]) circle {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+@media (max-width: 599.98px), (max-width: 860px) and (max-aspect-ratio: 13/9) {
+  .xmap .xp.on .xring {
+    stroke: var(--ink);
+    stroke-width: 6;
+  }
+  .xmap .xp.on .xpic,
+  .xmap .xp.on:hover .xpic {
+    transform: scale(1.35);
+  }
+}
+
+/* Title sizes, in one place. Change the values of --t1 to --t4 here and in :root, not on single elements */
+@media (max-width: 1240px) {
+  :root {
+    --t1: clamp(1.625rem, 3vw, 2.25rem);
+    --t2: clamp(1.5rem, 2.6vw, 2rem);
+    --t3: clamp(1.25rem, 2.2vw, 1.5rem);
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --t1: clamp(1.625rem, 5.4vw, 2.25rem);
+    --t2: clamp(1.5rem, 4.2vw, 2rem);
+    --t3: 1.375rem;
+  }
+}
+@media (max-width: 619px) {
+  :root {
+    --t1: 1.5rem;
+    --t2: clamp(1.1875rem, calc((100vw - 3.5rem) / 15.8), 1.5rem);
+    --t3: 1.1875rem;
+    --t4: 1.0625rem;
+  }
+}
+h1,
+.split h1 {
+  font-size: var(--t1);
+  line-height: 1.28;
+}
+h2 {
+  font-size: var(--t2);
+  line-height: 1.35;
+}
+.areas h2,
+.story h3,
+.info h1,
+.places h2,
+.tcard h2,
+.xpanel h2,
+.events .year {
+  font-size: var(--t3);
+  line-height: 1.35;
+}
+h3,
+.tri h2,
+.pub h2,
+.shot h2,
+article.tcard.sub h2 {
+  font-size: var(--t4);
+  line-height: 1.4;
+}
+#xone h3 {
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+}
+/* The Exhibition title is the one display size, and the Project title follows the screen on phones so it stays on one line */
+.hero h1 {
+  font-size: clamp(2.5rem, 5.55vw, 5rem);
+  line-height: 1.3;
+}
+@media (max-width: 860px) {
+  .hero h1 {
+    font-size: clamp(2.375rem, 11.4vw, 4rem);
+    line-height: 1.22;
+  }
+  #intro h1 {
+    font-size: min(var(--t1), calc((100vw - 3.5rem) / 15.8));
+  }
+}
+@media (min-width: 620px) and (max-width: 860px) {
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.6vw, 3.5rem);
+  }
+}
+
+/* Accessibility (WCAG 2.2 AA). Everything above is the prototype's own styling; these rules only add what AA asks for.
+   The red in :root is #bc0020 instead of #c90022, which fell to 4.3:1 on darker patches of the paper (AA needs 4.5:1) */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+.search {
+  border-color: #767063;
+} /* 3:1 for the edge of a field */
+.xsearch input {
+  border-color: #ffffff80;
+}
+.split > .by,
+.story .by,
+.time .pic .by {
+  background: linear-gradient(transparent, #0009 45%, #000b);
+}
+#house {
+  cursor: default;
+}
+#house:focus:not(:focus-visible) {
+  outline: 0;
+}
+.lost {
+  margin: 0.75rem 0 1.5rem;
+}
+/* Links at least 24px high to click or tap. Only the invisible area grows, so nothing moves */
+.crumbs a,
+.xtop :is(a, button),
+.xpix {
+  position: relative;
+}
+.crumbs a::after,
+.xtop :is(a, button)::after,
+.xpix::after,
+.osm::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
