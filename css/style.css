@@ -3667,6 +3667,12 @@ article.tcard.nopic {
   .hero {
     padding-top: 2rem;
   }
+  .hero > div {
+    text-align: center;
+  }
+  .hero .row {
+    justify-content: center;
+  }
 }
 @media (max-width: 860px) {
   #intro::after {
