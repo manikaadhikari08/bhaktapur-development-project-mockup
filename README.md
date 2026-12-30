@@ -6,7 +6,7 @@ The prototype as a real website: the same markup, styles and behaviour, with a s
 | --- | --- |
 | `index.html` | Project, the start page |
 | `exhibition.html`, `resources.html`, `gallery.html` | Exhibition, Publications, Gallery |
-| `visit.html`, `story.html` | Plan Your Visit: Explore Map and Story Map |
+| `visit.html` | Plan Your Visit: the Explore Map. The Story Map is switched off, and `story.html` leads here. To bring it back with its switch, set `STORY_MAP` to `true` in `source/templates.js` and run the build |
 | `photographs/`, `paintings/`, `gallery/` | One page for each image |
 | `css/style.css` | All styles, from the prototype |
 | `js/data.js` | All content: photographs, paintings, publications, phases, themes, places |

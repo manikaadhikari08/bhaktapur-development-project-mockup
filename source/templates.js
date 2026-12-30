@@ -1,8 +1,11 @@
 // The HTML of each page, as in the prototype. build.mjs runs this with js/data.js and writes the files.
 const GRIP = '<button class="grip" type="button" aria-expanded="false" aria-label="Show the whole list"><i></i></button>';
-// The two ways to show the guided tour, the default first. The switch sits in the top corner of each map
+// Only the Explore Map is shown for now. Set STORY_MAP to true and run the build to bring back the Story Map and the switch in the top corner of each map
+const STORY_MAP = false;
 const tourSwitch = (on) =>
-  `<div class="switch onmap" role="group" aria-label="Show the tour as">${[
+  !STORY_MAP
+    ? ""
+    : `<div class="switch onmap" role="group" aria-label="Show the tour as">${[
     ["explore", "Explore Map"],
     ["story", "Story Map"],
   ]

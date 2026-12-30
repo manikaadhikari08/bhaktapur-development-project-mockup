@@ -20,7 +20,7 @@ vm.runInContext('var window = globalThis;', site);
 const shared = `const icon = n => \`<span data-icon="\${n}" aria-hidden="true">\${ICONS[n] || ''}</span>\`;
 const img = (n, alt = '', extra = '') => \`<img src="img/\${n.endsWith('.svg') ? n : n + '.jpg'}" alt="\${alt}" \${extra}>\`;
 ${read('js/site.js').match(/^const CREDIT(_ALL)? = .*$/gm).join('\n')}`;
-const { HTML, imageHTML, lists } = vm.runInContext([read('js/icons.js'), read('js/tour-map.js'), read('js/missing.js'), read('js/data.js'), shared, read('source/templates.js'), '({ HTML, imageHTML, lists: { PHOTOS, ART, GALLERY } })'].join('\n'), site);
+const { HTML, imageHTML, lists, STORY_MAP } = vm.runInContext([read('js/icons.js'), read('js/tour-map.js'), read('js/missing.js'), read('js/data.js'), shared, read('source/templates.js'), '({ HTML, imageHTML, STORY_MAP, lists: { PHOTOS, ART, GALLERY } })'].join('\n'), site);
 const icons = vm.runInContext('ICONS', site);
 
 // 3. The frame around every page
@@ -99,11 +99,13 @@ const pages = [
   { file: 'gallery.html', page: 'gallery', title: 'Gallery', description: 'Archive photographs of the restoration of Bhaktapur in the 1970s and 1980s.' },
   { file: 'visit.html', page: 'explore', title: 'Plan Your Visit', description: 'A 1.4 km guided walk through Bhaktapur, from Durbar Square to the Peacock Window, on an interactive map.', scripts: ['tour-map'] },
   { file: 'story.html', page: 'story', section: 'visit.html', title: 'Story Map of the Guided Tour', description: 'Scroll along the guided walk through Bhaktapur, stop by stop.', scripts: ['tour-map'] },
-].map((p) => ({ ...p, body: HTML[p.page]() }));
+].filter((p) => STORY_MAP || p.page !== 'story').map((p) => ({ ...p, body: HTML[p.page]() }));
 const images = [[lists.PHOTOS, 'exhibition.html', '#photographs'], [lists.ART, 'exhibition.html', '#paint'], [lists.GALLERY, 'gallery.html', '']].flatMap(([list, section, part]) => list.map((p) => ({
   file: imageFile(p.id), page: 'image', id: p.id, section, title: section === 'gallery.html' ? `${p.title}, archive photograph` : p.title, description: section === 'gallery.html' ? `${p.title}, photographed during the Bhaktapur Development Project.` : p.alt || p.text,
   body: imageHTML(p.id).replace('href="#exhibition" id="tophotos"', `href="exhibition.html${part}"`),
 })));
 for (const p of [...pages, ...images]) save(p.file, frame(p));
+// While the Story Map is off, its old address opens the Explore Map
+if (!STORY_MAP) save('story.html', '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Plan Your Visit | Bhaktapur Development Project</title>\n<meta http-equiv="refresh" content="0; url=visit.html">\n<link rel="canonical" href="visit.html">\n</head>\n<body><p><a href="visit.html">Plan Your Visit</a></p></body>\n</html>\n');
 save('404.html', frame({ file: '404.html', page: 'none', title: 'Page not found', description: 'This page does not exist.', body: '<section class="page"><h1>Page not found</h1><p class="lost">The address may have changed.</p><a class="btn dark" href="index.html">Go to the start page</a></section>' }));
-console.log(`${pages.length + images.length + 1} pages written, ${missing.length} pictures still to be added.`);
+console.log(`${pages.length + images.length + 1 + !STORY_MAP} pages written, ${missing.length} pictures still to be added.`);
