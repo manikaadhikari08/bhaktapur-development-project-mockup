@@ -102,5 +102,5 @@ function imageHTML(id) {
         : ""
     }
       <div class="frame"><div id="stage"></div></div>
-      <aside class="info"><h1>${p.title}</h1><p>${p.text}</p>${isArt ? "" : `<dl><dt>Credit</dt><dd>${p.credit || "German Development Cooperation – GIZ"}</dd></dl>`}<div class="acts">${isArt ? "" : `<button class="btn p" id="onmap">${icon("mapPin")} See on the map</button>`}<button class="btn" id="share">${icon("share")} Share</button></div></aside></section>`)();
+      <aside class="info"><h1>${p.title}</h1>${inEx || isArt ? `<p>${p.text}</p>` : ""}${isArt ? "" : `<dl><dt>Credit</dt><dd>${p.credit || "German Development Cooperation – GIZ"}</dd></dl>`}<div class="acts">${!inEx ? "" : `<button class="btn p" id="onmap">${icon("mapPin")} See on the map</button>`}<button class="btn" id="share">${icon("share")} Share</button></div></aside></section>`)();
 }

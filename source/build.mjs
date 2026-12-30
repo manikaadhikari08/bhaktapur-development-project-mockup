@@ -100,7 +100,7 @@ const pages = [
   { file: 'story.html', page: 'story', section: 'visit.html', title: 'Story Map of the Guided Tour', description: 'Scroll along the guided walk through Bhaktapur, stop by stop.', scripts: ['tour-map'] },
 ].map((p) => ({ ...p, body: HTML[p.page]() }));
 const images = [[lists.PHOTOS, 'exhibition.html', '#photographs'], [lists.ART, 'exhibition.html', '#paint'], [lists.GALLERY, 'gallery.html', '']].flatMap(([list, section, part]) => list.map((p) => ({
-  file: imageFile(p.id), page: 'image', id: p.id, section, title: section === 'gallery.html' ? `${p.title}, archive photograph` : p.title, description: p.alt || p.text,
+  file: imageFile(p.id), page: 'image', id: p.id, section, title: section === 'gallery.html' ? `${p.title}, archive photograph` : p.title, description: section === 'gallery.html' ? `${p.title}, photographed during the Bhaktapur Development Project.` : p.alt || p.text,
   body: imageHTML(p.id).replace('href="#exhibition" id="tophotos"', `href="exhibition.html${part}"`),
 })));
 for (const p of [...pages, ...images]) save(p.file, frame(p));

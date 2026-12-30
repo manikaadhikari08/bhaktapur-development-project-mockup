@@ -808,7 +808,7 @@ const INIT = {
     };
     $$(".thumbs button").forEach((b, j) => (b.onclick = () => show(j)));
     show(Math.max(0, p.views.findIndex(pair)));
-    if (!isArt)
+    if (inEx)
       $("#onmap").onclick = () => {
         location.href = pageOf("visit") + "?photo=" + (p.site || p.id);
       };
