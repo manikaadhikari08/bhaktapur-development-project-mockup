@@ -19,7 +19,7 @@ After changing `js/data.js` or `source/`, or adding pictures, run `node source/b
 
 ## Before launch
 
-1. **Add the missing pictures.** 112 photographs from the prototype are not in this package: most extra views, and every then-and-now pair except Bolachhen. Those views are left out until the files are added. `docs/missing-images.md` lists them.
+1. **Add the missing pictures.** 56 extra views from the prototype are not in this package. Every then-and-now pair is. The missing views are left out until the files are added. `docs/missing-images.md` lists them.
 2. **Replace the sample paintings** in `js/data.js`. Every name except the first three is invented, every picture except the first is a generated stand-in, and the "Winner" labels are samples.
 3. **Add the PDFs.** The Download buttons show a message for now, and "10 MB" is a sample.
 4. **Add the recordings** in `NARRATION` in `js/site.js`. English uses the browser's own voice for now.
