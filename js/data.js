@@ -75,17 +75,41 @@ const PUBS = [
   ['testament','A Living Testament','50 Years of Nepal–Germany Technical Cooperation'],
   ['redbook','Bhaktapur Development Project','A joint programme of His Majesty’s Government of Nepal and the Federal Republic of Germany']
 ];
-// SAMPLE DATA: every row except the first three names is invented. Replace with the real entries before launch.
-// Name, grade (not shown), school, scene. The pictures are img/paintings/painting-2.svg to painting-30.svg
-const SCHOOLS = ['Community School, Bhaktapur','Taumadhi Community School','Golmadhi Community School','Byasi Community School','Tachupal Community School'];
+// The 30 paintings of the school competition: student, school, what the picture shows (read out by screen readers).
+// The first three are the winners, in order; the rest follow the alphabet. Pictures: img/paintings/painting-1.jpg to painting-30.jpg, each with a smaller -card.jpg
 const STUDENTS = [
-  ['Manika Adhikari',8,0], ['Neha Shah',8,0,1], ['Ruman Acharya',8,0,0], ['Aayush Prajapati',7,1,2], ['Srijana Suwal',9,2,5], ['Bibek Shrestha',6,3,4],
-  ['Prasanna Kayastha',8,4,3], ['Anusha Duwal',7,2,1], ['Rohan Tamang',9,1,0], ['Sabina Koju',6,4,2], ['Nischal Karki',8,3,5], ['Asmita Manandhar',7,1,4],
-  ['Sujan Basnet',9,4,3], ['Pratiksha Lama',6,2,0], ['Kritika Joshi',8,3,1], ['Dipesh Bhandari',7,4,2], ['Samriddhi Hada',9,1,4], ['Aarav Khadka',6,2,3],
-  ['Rejina Twayana',8,4,5], ['Sandesh Rai',7,3,0], ['Ishika Banmala',9,2,2], ['Milan Gurung',6,1,1], ['Shristi Awal',8,3,4], ['Roshan Thapa',7,4,3],
-  ['Nirjala Chitrakar',9,1,5], ['Unish Maharjan',6,3,2], ['Alisha Poudel',8,2,0], ['Kushal Bajracharya',7,1,1], ['Yunisha Silpakar',9,4,4], ['Subin Neupane',6,2,3]];
-const SCENES = ['Children playing below a tiered temple under a mountain sky','A temple beside a pond with lotus flowers and ducks','Clay pots drying in rows in a potters’ square','Children planting trees between brick houses','Lamps lit around a temple on a festival night','A carved peacock window in a brick wall'];
-const ART = STUDENTS.map(([title, grade, school, kind], i) => ({ id:'painting-' + (i + 1), title, text:SCHOOLS[school], views:[i ? 'paintings/painting-' + (i + 1) + '.svg' : 'painting'], alt:i ? SCENES[kind] : 'Watercolour of children flying kites in a Bhaktapur square with solar panels on the roofs' }));
+  ['Caroline Prajapati','Bagiswari Secondary School','A Bhaktapur street with temples, a tourism office and solar panels on the roofs, beside a hospital scene and a farm watched over by drones'],
+  ['Shristi Rai','Suryabinayak English Secondary School','A woman sketching on a drawing board above a busy temple square, with a potter and a child at work beside her'],
+  ['Aalok Koju','Bal Vikash English Secondary School','Bhaktapur Durbar Square with its palace front, golden gate and a statue on a tall stone column'],
+  ['Aagaman Mandal','Suryabinayak English Secondary School','A potter, an artist at an easel and people waving in a square in front of a tiered temple'],
+  ['Aarogya Tamrakar','Basu Secondary School','A five-tiered temple with a fountain and a pond, houses with solar panels and snowy mountains behind'],
+  ['Ambika Mahato','Oxford Practical School','Pencil drawing of a five-tiered temple in an open square lined with old and modern buildings'],
+  ['Anusha Ghole','Everest English School','Golden brick palaces and a tiered temple around a sunny square, with people at a sunken water spout'],
+  ['Cute Rose Kusi','Lisha Secondary School','A tiered temple and colourful houses beside a road, a river and a small bridge under green hills'],
+  ['Dewan Shrestha','Bhaktapur Modern English Secondary School','A pink lotus whose petals hold scenes of temples, buses, a classroom, a solar-powered house and a road crossing'],
+  ['Hewan Gwachha','Bagiswari Secondary School','A person looking out over a five-tiered temple, modern buildings with solar panels and flying drones'],
+  ['Karlin Ranjitkar','Genuine Secondary School','Golden-roofed temples with a cable car, a drone and a raised railway above the city'],
+  ['Khusi Shrestha','Learners Academy','A woman in traditional dress among temples, a peacock, a train, tall buildings and an aeroplane'],
+  ['Luza Suwal','Vidhyarthi Niketan Secondary School','A stone bridge over a clean blue river, with trees, a shrine and a tiered temple on the banks'],
+  ['Namkel Tamang','Oxford Practical School','Pencil drawing of temples in a square with a hotel, a school and houses with solar panels'],
+  ['Neha Kumari Sharma','Basu Secondary School','A student walking across a brick square towards tiered temples, with a cable car overhead'],
+  ['Nispal Dhukhwa','Shining Students Academy','A drummer, a potter and a boy drinking from a stone water spout, with an electric bus, wind turbines and a tiered temple behind'],
+  ['Pankaj Mahato','Ganesh Secondary School','A five-tiered temple beside a stream with street lamps, an art gallery and a car park'],
+  ['Pramis Ghemosu','Vidhyarthi Niketan Secondary School','A potter at work and a graduate in cap and gown on either side of a five-tiered temple'],
+  ['Prashamsa Tamang','Shining Students Academy','Two people walking to a small temple between colourful buildings under green hills and snowy mountains'],
+  ['Rishika Khadka','Bhaktapur Modern English Secondary School','A green bus on a clean road past brick temples at sunset, with the face of a girl in a red headdress in the sky'],
+  ['Ronith Datheputhe','Learners Academy','Two people looking at a five-tiered temple surrounded by a modern city with roads, towers and mountains'],
+  ['Ruben Basnet','Sharada Secondary School','Pencil drawing of a temple surrounded by five captioned circles, showing a river, a school and hospital, a solar-powered house, a university and a clean street'],
+  ['Rupanjal Bala Shrestha','Bal Vikash English Secondary School','A white temple above a blue pool with stone figures, between brick buildings under a bright sky'],
+  ['Sakila Syangtan','Ganesh Secondary School','Temples, a public toilet and a fountain beside a stream crossed by a bridge, under green hills'],
+  ['Saksham Bhomi','Genuine Secondary School','A tiered temple among a red train, a green double-decker bus, a cable car, drones and paragliders'],
+  ['Samit Bajracharya','Everest English School','People flying kites and a photographer in a wide square, with a white stupa and tiered temples behind'],
+  ['Sapana Khadka','Prabhat English Secondary School','A tall tiered temple above a round fountain, with a hospital, a train, a red car and snowy mountains'],
+  ['Suhan Basukala','Prabhat English Secondary School','A five-tiered temple rising in front of tall buildings, mountains and an aeroplane'],
+  ['Tejit Manandhar','Lisha Secondary School','Two children beside a river between a tiered temple, brick buildings and green hills'],
+  ['Urmila Shrestha','Sharada Secondary School','Drawing of a stone temple between a hospital and a university, with green trees in front']];
+const POSITIONS = ['First Position','Second Position','Third Position'];
+const ART = STUDENTS.map(([title, text, alt], i) => ({ id:'painting-' + (i + 1), title, text, badge:POSITIONS[i] || '', views:['paintings/painting-' + (i + 1)], alt }));
 const PHASES = [
   { name:'Phase I', years:'1974–1976', img:'book/works-3', events:[
     ['1974: The project begins','Repair the heritage buildings, and improve the lives of the people living in them.'],

@@ -1868,8 +1868,11 @@ main:focus-visible {
 /* The title keeps its two lines at every width, so it shrinks slightly where space is tight */
 
 @media (max-width: 1100px) {
+  .headside {
+    column-gap: 4.5rem;
+  }
   .headside p {
-    flex-basis: 20rem;
+    flex: 1 1 20rem;
   }
 }
 @media (max-width: 860px) {

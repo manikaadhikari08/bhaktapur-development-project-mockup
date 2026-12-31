@@ -20,7 +20,7 @@ After changing `js/data.js` or `source/`, or adding pictures, run `node source/b
 ## Before launch
 
 1. **Add the missing pictures.** 56 extra views from the prototype are not in this package. Every then-and-now pair is. The missing views are left out until the files are added. `docs/missing-images.md` lists them.
-2. **Replace the sample paintings** in `js/data.js`. Every name except the first three is invented, every picture except the first is a generated stand-in, and the "Winner" labels are samples.
+2. **Confirm the student list** in `js/data.js`: names, schools and positions come from the competition photographs. Check that the students and their families agreed to being named.
 3. **Add the PDFs.** The Download buttons show a message for now, and "10 MB" is a sample.
 4. **Add the recordings** in `NARRATION` in `js/site.js`. English uses the browser's own voice for now.
 5. **Write** the Privacy, Cookies and Terms pages, and the caption for "Restoration Works".

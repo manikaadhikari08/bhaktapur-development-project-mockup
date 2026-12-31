@@ -65,9 +65,9 @@ const INIT = {
       return tile(
         {
           href: pageOf("photo-" + a.id),
-          pic: img(a.views[0], a.alt, 'loading="lazy"'),
+          pic: img(a.views[0] + "-card", a.alt, 'loading="lazy"'),
           title: a.title,
-          badge: i < 3 ? "Winner" : "",
+          badge: a.badge,
           text: a.text,
           link: "View Painting",
         },
