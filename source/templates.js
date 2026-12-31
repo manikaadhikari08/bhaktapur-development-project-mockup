@@ -19,7 +19,7 @@ const pair = (v) => {
 const HTML = {
   exhibition: () => `
     <section class="hero"><div><h1>Every Brick<br>Tells a Story</h1><div class="row">
-      <button class="btn dark" id="see">See the Photographs ${icon("down")}</button></div></div>
+      <button class="btn dark" id="see">Exhibition Photographs ${icon("down")}</button><button class="btn" id="seeart">Children Paintings ${icon("down")}</button></div></div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nored" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 .983 0 0 0 0 .919 0 0 0 0 -4 4 0 1 0"/></filter></svg>
       <picture id="house" role="button" tabindex="0" aria-pressed="false" aria-label="Animated drawing of masons repairing a traditional Bhaktapur house, brick by brick. Press to play or pause."><img style="filter:url(#nored)" src="img/house-still.png" width="720" height="612" alt="Line drawing of masons repairing a traditional Bhaktapur house, brick by brick"></picture></section>
     <section class="split"><div><h2>About the exhibition</h2>
@@ -28,7 +28,7 @@ const HTML = {
       <p><em>The exhibition will be open to the public on 20–23 January 2027, from 10:00 AM to 4:00 PM daily.<br>Free guided tours will also be available throughout the exhibition period.</em></p></div>${CREDIT}</section>
     <section class="sec" id="photographs"><div class="headby"><h2>The photographs</h2>${CREDIT_ALL}</div><div class="cards" id="cards"></div>
       <div class="more"><p id="pcount"></p><button class="btn dark" id="pmore"></button></div></section>
-    <section class="sec"><div class="headside start"><h2>My Hopes for Bhaktapur—<br>A City I Call Home</h2><p>Held on 29 December 2026 under the theme “My Hopes for Bhaktapur—A City I Call Home,” the painting competition brought together 30 students from 15 community schools across Bhaktapur. Through their artwork, students shared their ideas and hopes for the city’s future, focusing on heritage conservation, environmental protection and sustainable urban development.</p></div>
+    <section class="sec" id="paintings"><div class="headside start"><h2>My Hopes for Bhaktapur—<br>A City I Call Home</h2><p>Held on 29 December 2026 under the theme “My Hopes for Bhaktapur—A City I Call Home,” the painting competition brought together 30 students from 15 community schools across Bhaktapur. Through their artwork, students shared their ideas and hopes for the city’s future, focusing on heritage conservation, environmental protection and sustainable urban development.</p></div>
       <div class="cards" id="paint"></div><div class="more"><p id="acount"></p><button class="btn dark" id="amore"></button></div></section>`,
 
   project: () => `
@@ -40,9 +40,6 @@ const HTML = {
     <section class="story"><h2>About the Project</h2><p class="lead">The Bhaktapur Development Project (1974–1986) was a landmark Germany-Nepal development cooperation initiative that combined heritage conservation with sustainable urban development. It restored historic monuments while improving infrastructure, livelihoods and school education for local communities.</p><div class="in"><figure>${img("pujari", "Carved timber windows in a brick façade")}${CREDIT}</figure><div><h3>A ROYAL GIFT</h3>
       <p>In 1970 Germany restored the Pujari Math at Dattatreya Square as a wedding gift for Crown Prince Birendra. It had been the home of the priests of the Dattatreya temple. It is the Woodcarving Museum today. The work proved that the skills to rebuild the city were still here.</p>
       <p>The project was divided into four phases. The first phase focused on restoring the Pujari Math and areas surrounding it, in the east part of the city. The second phase focused on infrastructure development, while the third phase shifted towards incorporating more Nepali locals and was the first time to evaluate the phases from Nepal. The fourth phase completed the remaining activities of the third phase and gradually handed over the programs to the locals. The project restored the old city and improved how people lived in it. It also trained the people and the institutions that would carry the work on. They have looked after Bhaktapur since.</p></div></div></section>
-    <section class="areas"><h2>The work covered <br>nine areas.</h2>
-      <ul><li>${icon("temple")}Restoring historic and religious monuments.</li><li>${icon("water")}Water supply and sewerage.</li><li>${icon("school")}Schools.</li><li>${icon("city")}Basic urban social infrastructure.</li><li>${icon("health")}Health education.</li></ul>
-      <ul><li>${icon("people")}Community development.</li><li>${icon("growth")}Economic promotion.</li><li>${icon("house")}Land development and housing.</li><li>${icon("repair")}Repairs and maintenance, with the Municipality and the Department of Archaeology.</li></ul></section>
     <section class="time" aria-label="Project timeline"><div class="phases" role="tablist" aria-label="Phases">${PHASES.map((p, i) => `<button role="tab" id="tab-${i}" aria-controls="events">${p.name} <small>${p.years}</small></button>`).join("")}</div><div class="phase"><div id="events" role="tabpanel"></div><div class="pic" id="pic"></div></div></section>
     <section class="themes"><h2>Themes of the Project</h2><ol class="cards">${THEMES.map((t, i) => `<li class="card"><div class="mount">${img(t[0], ALT[t[0]], 'loading="lazy"')}</div><div class="name"><h3>${t[1]}</h3></div><p>${t[2]}</p></li>`).join("")}</ol></section>`,
 

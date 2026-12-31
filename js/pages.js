@@ -2,6 +2,7 @@
 const INIT = {
   exhibition() {
     $("#see").onclick = () => $("#photographs").scrollIntoView();
+    $("#seeart").onclick = () => $("#paintings").scrollIntoView();
     // Phones: the house animates straight away, and a tap pauses it. Wider screens: a still drawing that animates under the mouse, or on a tap where there is no mouse
     const house = $("#house"),
       drawing = $("img", house);

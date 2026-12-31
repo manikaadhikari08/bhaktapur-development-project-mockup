@@ -472,7 +472,8 @@ a.card:hover .go [data-icon] {
   color: var(--ink);
 }
 .story {
-  padding: 2.5rem var(--pad);
+  padding: 2.5rem var(--pad) 4rem;
+  border-bottom: 1px solid var(--line);
 }
 .story > h2 {
   margin-bottom: 2.5rem;
