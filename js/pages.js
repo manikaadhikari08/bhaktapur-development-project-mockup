@@ -102,22 +102,6 @@ const INIT = {
   },
 
   project() {
-    // Middle column: measure its longest line, so the left-aligned text can sit midway between the dividers
-    const mid = $(".tri>div:nth-child(2)");
-    const centre = () => {
-      if (!mid.isConnected) return;
-      const range = document.createRange();
-      const lines = [...mid.children].flatMap((e) => {
-        range.selectNodeContents(e);
-        return [...range.getClientRects()];
-      });
-      if (!lines.length) return;
-      const used = Math.max(...lines.map((r) => r.right)) - Math.min(...lines.map((r) => r.left));
-      mid.style.setProperty("--mid", Math.max(0, (mid.firstElementChild.offsetWidth - used) / 2) + "px");
-    };
-    new ResizeObserver(centre).observe(mid);
-    document.fonts?.ready.then(centre);
-    centre();
     const tabs = $$(".phases button");
     let cur = -1;
     const show = (i) => {
