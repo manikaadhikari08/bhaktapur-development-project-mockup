@@ -60,7 +60,7 @@ const HTML = {
             pic = sub ? p.img : WIDE[p.code] || p.img;
           return `<article class="tcard${sub ? " sub" : ""}" data-i="${i}"><figure>${pic ? img(pic, p.name, 'loading="lazy"') : ""}</figure><div><h2><span>${p.code}</span>${p.name}</h2>${p.sub ? `<p class="sub">${p.sub}</p>` : ""}<p>${p.text}</p>${links(p)}</div></article>`;
         }).join("")}
-      </div></div><p class="credit">Map data © OpenStreetMap contributors, ODbL. Illustrations are not to scale. Lettered places are shown approximately. Photographs: German Development Cooperation – GIZ, unless stated otherwise.</p></section>`;
+      </div></div><p class="credit">Map data © OpenStreetMap contributors, ODbL. Illustrations are not to scale. Lettered places are shown approximately. All photographs by German Development Cooperation unless stated otherwise.</p></section>`;
   },
 
   explore:
@@ -72,7 +72,7 @@ const HTML = {
         <aside class="xpanel sheet" id="xpanel">${GRIP}<div class="sheethead"><b>Guided Tour Route</b><button data-shut>Close</button><span>1.4 km, 20 to 25 minutes on foot</span></div><label class="xsearch">${icon("search")}<input id="xq" type="search" placeholder="Search the map" aria-label="Search the places on the map" autocomplete="off"></label>
           <h2 class="unseen">Places on the tour</h2><div id="xlist"><h3 id="xcount" aria-live="polite">All ${PLACES.length} Places</h3><ul class="xitems">${PLACES.map((p, i) => `<li${p.code.length > 1 ? ' class="sub"' : ""}><button data-i="${i}">${p.code.length > 1 ? `<span class="xt"><b>${p.name}</b><span class="xof">Close to stop ${p.code[0]}, ${PLACES.find((m) => m.code === p.code[0]).name}</span></span>` : `<span class="xthumb">${p.img ? img(p.img, "", 'loading="lazy"') : p.code}</span><span class="xt"><b><em>${p.code}</em>${p.name}</b>${p.sub ? `<span class="xwhere">${icon("mapPin")}${p.sub}</span>` : ""}</span>`}</button></li>`).join("")}</ul></div>
           <div id="xone" tabindex="-1" hidden></div></aside></div>
-      <p class="credit">Map data © OpenStreetMap contributors, ODbL. Illustrations are not to scale. Places without a number are shown approximately. Photographs: German Development Cooperation – GIZ, unless stated otherwise.</p></section>`,
+      <p class="credit">Map data © OpenStreetMap contributors, ODbL. Illustrations are not to scale. Places without a number are shown approximately. All photographs by German Development Cooperation unless stated otherwise.</p></section>`,
 };
 
 function imageHTML(id) {
@@ -102,5 +102,5 @@ function imageHTML(id) {
         : ""
     }
       <div class="frame"><div id="stage"></div></div>
-      <aside class="info"><h1>${p.title}</h1>${inEx || isArt ? `<p>${p.text}</p>` : ""}${isArt ? "" : `<dl><dt>Credit</dt><dd>${p.credit || "German Development Cooperation – GIZ"}</dd></dl>`}<div class="acts">${!inEx ? "" : `<button class="btn p" id="onmap">${icon("mapPin")} See on the map</button>`}<button class="btn" id="share">${icon("share")} Share</button></div></aside></section>`)();
+      <aside class="info"><h1>${p.title}</h1>${inEx || isArt ? `<p>${p.text}</p>` : ""}${isArt ? "" : `<dl><dt>Credit</dt><dd>${p.credit || "German Development Cooperation"}</dd></dl>`}<div class="acts">${!inEx ? "" : `<button class="btn p" id="onmap">${icon("mapPin")} See on the map</button>`}<button class="btn" id="share">${icon("share")} Share</button></div></aside></section>`)();
 }

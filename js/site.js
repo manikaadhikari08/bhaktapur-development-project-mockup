@@ -19,7 +19,7 @@ const img = (n, alt = "", extra = "") => `<img src="${ROOT}img/${n.endsWith(".sv
 // Credits: large photographs carry CREDIT inside the image, photograph pages show it in the panel, grids carry one CREDIT_ALL line at the top.
 // Theme cards and map photographs carry none, as each is credited on its own page.
 // A photograph or gallery image from another source: give its entry credit:'Name'. It then shows under the card title and on the photograph page.
-const CREDIT = '<span class="by">Credit: German Development Cooperation – GIZ</span>';
+const CREDIT = '<span class="by">Credit: German Development Cooperation</span>';
 let toastTimer;
 function toast(msg) {
   const t = $("#toast");
@@ -29,7 +29,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove("on"), 3200);
 }
 
-const CREDIT_ALL = '<p class="by all">All photographs: German Development Cooperation – GIZ, unless stated otherwise.</p>';
+const CREDIT_ALL = '<p class="by all">All photographs by German Development Cooperation unless stated otherwise</p>';
 // Phones and upright tablets: the tour maps work like a maps app. The map fills the screen and the places sit in a sheet to pull up
 const sheetMode = matchMedia("(max-width:599.98px),(max-width:860px) and (max-aspect-ratio:13/9)");
 const appFrame = (frame) => {
